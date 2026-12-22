@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 4 (Complete Edition)</title>
+  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.1 (Complete Edition)</title>
   <style>
     /* =========================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
+     * Milestone 5.1: Clean Mobile HUD (? Guide), Upgraded Animations & Full Sky-Hop Roaming
      * Pure CSS — Zero External Libraries, High-Contrast Storybook UI
      * ========================================================================= */
     :root {
@@ -318,18 +319,120 @@
       border-color: #fda4af;
     }
 
-    #btn-banner-show {
+    /* Compact ? Story Guide Button in Top HUD (Milestone 5.1) */
+    .hud-btn-help {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: #ffffff;
+      border: 2px solid #fde047;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .hud-btn-help.open {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #0f172a;
+      border-color: #ffffff;
+    }
+
+    .help-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fb7185;
+      border: 2px solid #0f172a;
+      animation: dotPulse 1.2s infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.78; }
+    }
+
+    .banner-badge-ver {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 9.5px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    /* Sleek Floating CTA Pill (shows only when action ready & banner collapsed) */
+    #floating-cta {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 21;
+      border: 2px solid #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #0f172a;
+      background: linear-gradient(135deg, #fde047 0%, #fb923c 100%);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.35);
+      animation: ctaPulse 1.35s infinite;
+      white-space: nowrap;
+    }
+
+    #floating-cta.portal {
+      background: linear-gradient(135deg, #34d399 0%, #38bdf8 55%, #c084fc 100%);
+    }
+
+    /* Non-blocking Mini Story Toast (auto-fades, keeps canvas clear) */
+    #mini-toast {
       position: absolute;
       top: 10px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 19;
+      max-width: min(86vw, 520px);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.80);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      color: #fef9c3;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #mini-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #btn-banner-show {
+      position: absolute;
+      top: 10px;
+      left: 10px;
       z-index: 20;
       background: var(--cream-bg);
       color: #78350f;
       border: 2px solid #f59e0b;
       border-radius: var(--radius-pill);
-      padding: 5px 14px;
-      font-size: 12.5px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -754,11 +857,31 @@
     .hidden { display: none !important; }
 
     @media (max-width: 780px) {
+      .top-bar { padding: 5px 8px; gap: 5px; }
       .bottom-dock { justify-content: center; padding: 6px 6px; gap: 5px; }
       .dock-btn { padding: 7px 9px; font-size: 12px; }
-      .brand-title { font-size: 12px; max-width: 155px; }
+      .brand-title { font-size: 12px; max-width: 145px; }
       .ch-pill { padding: 4px 8px; font-size: 11.5px; }
+      .progress-pill { padding: 3px 8px; font-size: 11.5px; }
+      .hud-btn { padding: 3px 8px; font-size: 11.5px; }
+      .hud-btn-help { width: 28px; height: 28px; padding: 0; font-size: 14px; }
+      #story-banner { width: min(96%, 480px); padding: 7px 10px; }
+      #banner-avatar { width: 32px; height: 32px; font-size: 18px; }
+      #banner-text { font-size: 12px; }
       .footer-keys { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      .brand-title { display: none; }
+      .brand-badge { width: 28px; height: 28px; font-size: 16px; }
+      #sound-label { display: none; }
+      .top-bar { justify-content: space-between; padding: 4px 6px; gap: 4px; }
+      .chapter-tabs { order: 3; width: 100%; justify-content: center; gap: 4px; }
+      .ch-pill { padding: 3px 8px; font-size: 11px; flex: 1; text-align: center; }
+      .dock-btn { padding: 6px 8px; font-size: 11.5px; gap: 3px; }
+      #floating-cta { top: 8px; right: 8px; font-size: 11.5px; padding: 5px 11px; }
+      #mini-toast { top: 46px; max-width: 92vw; font-size: 11.5px; }
+      .site-footer { justify-content: center; text-align: center; padding: 3px 8px; font-size: 10.5px; }
     }
   </style>
 </head>
@@ -785,6 +908,7 @@
           <span id="sound-icon">🔊</span>
           <span id="sound-label" data-i18n="soundOn">Sound ON</span>
         </button>
+        <button id="btn-help-toggle" class="hud-btn hud-btn-help" type="button" title="Story Guide — Milestone 5.1" aria-label="Story Guide">?<span id="help-dot" class="help-dot hidden"></span></button>
       </div>
     </header>
 
@@ -792,12 +916,16 @@
     <main id="stage-wrap">
       <canvas id="gameCanvas"></canvas>
 
-      <!-- Warm Cream Storybook Dialogue Banner -->
-      <div id="story-banner">
+      <!-- Compact Non-blocking Toast & Floating CTA (Milestone 5.1 Clean HUD) -->
+      <div id="mini-toast" aria-live="polite"></div>
+      <button id="floating-cta" class="hidden" type="button"></button>
+
+      <!-- Warm Cream Storybook Dialogue Banner (Toggleable via ? Button) -->
+      <div id="story-banner" class="hidden">
         <div class="banner-left">
           <div id="banner-avatar">👦🏽</div>
           <div class="banner-copy">
-            <div id="banner-speaker">Tutul</div>
+            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.1</span></div>
             <p id="banner-text">Welcome to Bornopuri! Pop 5 Laugh-Bubbles or tap Kalia Event to begin!</p>
           </div>
         </div>
@@ -807,7 +935,7 @@
         </div>
       </div>
 
-      <button id="btn-banner-show" class="hidden" type="button">📖 <span data-i18n="showStory">Story Guide</span></button>
+      <button id="btn-banner-show" class="hidden" type="button">? <span data-i18n="showStory">Story Guide</span></button>
 
       <!-- Chapter 2: Wise Old Owl Color-Lock Pad -->
       <div id="owl-lock-panel" class="puzzle-panel hidden">
@@ -1025,14 +1153,15 @@
     <!-- ==================== 4. COMPACT COPYRIGHT FOOTER ==================== -->
     <footer class="site-footer">
       <span class="copyright-text">Copyright © 2026 Pralay Chakraborty. All Rights Reserved.</span>
-      <span class="footer-keys" data-i18n="footerKeys">Keys: ⬅️/➡️ or A/D Move • Space Hop • Tap bubbles, trees, runes, crystals &amp; jar!</span>
+      <span class="footer-keys" data-i18n="footerKeys">Keys: ⬅️/➡️ or A/D Move • Tap/Hold Space or Hop to Soar the Sky! • Tap bubbles, trees, runes, crystals &amp; jar!</span>
     </footer>
   </div>
 
   <script>
     /* ============================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
-     * The Rainbow Thief & Key to Cloud-Mountain — Milestone 4 (Chapters 1, 2 & 3)
+     * The Rainbow Thief & Key to Cloud-Mountain — Milestone 5.1 (Complete Edition)
+     * Clean Mobile HUD (? Guide) + Upgraded Animations + Full Sky-Hop & Chiku Sky-Roaming
      * Pure HTML5 Canvas 2D + Vanilla JS + Web Audio API — 60 FPS Optimized
      * ============================================================================ */
     (function () {
@@ -1067,7 +1196,7 @@
           btnUnlockJar: "Unlock Jar",
           btnMusicStudio: "Music Studio",
           btnCrashFx: "Crash FX",
-          footerKeys: "Keys: ⬅️/➡️ or A/D Move • Space Hop • Tap bubbles, trees, runes, crystals & jar!",
+          footerKeys: "Keys: ⬅️/➡️ or A/D Move • Tap/Hold Space or Hop to Soar the Sky! • Tap bubbles, trees, runes, crystals & jar!",
           // Drawers
           musicStudioTitle: "Color = Music Studio",
           musicStudioSub: "5 Live Instruments • Rainbow Piano",
@@ -1206,7 +1335,7 @@
           btnUnlockJar: "जार खोलें",
           btnMusicStudio: "संगीत स्टूडियो",
           btnCrashFx: "क्रैश FX",
-          footerKeys: "कीबोर्ड: ⬅️/➡️ या A/D चलें • Space कूदें • बुलबुले, पेड़, पत्थर, क्रिस्टल और जार पर टैप करें!",
+          footerKeys: "कीबोर्ड: ⬅️/➡️ या A/D चलें • आकाश में उड़ने को Space या कूदें दबाएँ/रोकें! • बुलबुले, पेड़, क्रिस्टल टैप करें!",
           // Drawers
           musicStudioTitle: "रंग = संगीत स्टूडियो",
           musicStudioSub: "5 लाइव वाद्ययंत्र • रेनबो पियानो",
@@ -1873,7 +2002,7 @@
         time: 0,
         shake: 0,
         flashAlpha: 0,
-        keys: { left: false, right: false },
+        keys: { left: false, right: false, hop: false },
         banner: { avatar: "👦🏽", speakerKey: "spTutul", textKey: "ch1Intro", cta: "NONE" },
 
         // Shared Key Shard Progress
@@ -1887,12 +2016,13 @@
 
         tutul: {
           x: 220, y: 0, vy: 0, facing: 1, walkPhase: 0,
-          grounded: true, squash: 1, lanternWave: 0, blink: 2.2,
+          grounded: true, airHops: 0, gliding: false, trailTimer: 0,
+          squash: 1, lanternWave: 0, blink: 2.2,
           autoTargetX: null, autoCallback: null, speech: null
         },
 
         chiku: {
-          x: 175, y: 0, facing: 1, twirl: 0, speech: null
+          x: 175, y: 0, facing: 1, twirl: 0, roamPhase: 0, trailTimer: 0, speech: null
         },
 
         // Chapter 1: Bornopuri
@@ -2045,8 +2175,45 @@
         target.speech = { key, idx, timer: dur };
       }
 
-      // ==================== 6. UI, HUD & LANGUAGE SYNC ====================
+      // ==================== 6. UI, HUD & LANGUAGE SYNC (Milestone 5.1 Clean HUD) ====================
+      let miniToastTimer = null;
+
+      function isBannerOpen() {
+        return !$("story-banner").classList.contains("hidden");
+      }
+
+      function showMiniToast(msg, ms = 2700) {
+        const toast = $("mini-toast");
+        if (!toast || isBannerOpen()) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        if (miniToastTimer) clearTimeout(miniToastTimer);
+        miniToastTimer = setTimeout(() => toast.classList.remove("show"), ms);
+      }
+
+      function syncFloatingCta() {
+        const fBtn = $("floating-cta");
+        if (!fBtn) return;
+        const cta = state.banner.cta;
+        const map = {
+          WATCH_KALIA: { text: t("ctaWatchKalia"), portal: false },
+          GO_CH2: { text: t("ctaGoCh2"), portal: true },
+          OPEN_OWL: { text: t("ctaOpenOwl"), portal: false },
+          GO_CH3: { text: t("ctaGoCh3"), portal: true },
+          OPEN_CRYSTAL: { text: t("ctaOpenCrystal"), portal: false },
+          UNLOCK_JAR: { text: t("ctaUnlockJar"), portal: true },
+          VIEW_CERT: { text: t("ctaViewCert"), portal: true }
+        };
+        if (map[cta] && !isBannerOpen()) {
+          fBtn.textContent = map[cta].text;
+          fBtn.className = map[cta].portal ? "portal" : "";
+        } else {
+          fBtn.className = "hidden";
+        }
+      }
+
       function updateBanner(avatar, speakerKey, textKey, cta = "NONE") {
+        const textChanged = state.banner.textKey !== textKey;
         state.banner = { avatar, speakerKey, textKey, cta };
         $("banner-avatar").textContent = avatar;
         $("banner-speaker").textContent = t(speakerKey);
@@ -2069,11 +2236,43 @@
         } else {
           ctaBtn.classList.add("hidden");
         }
+
+        syncFloatingCta();
+        if (textChanged && !isBannerOpen()) {
+          $("help-dot").classList.remove("hidden");
+          showMiniToast(`${avatar} ${t(textKey)}`);
+        }
       }
 
-      function showBanner() {
+      function openBanner() {
         $("story-banner").classList.remove("hidden");
         $("btn-banner-show").classList.add("hidden");
+        $("btn-help-toggle").classList.add("open");
+        $("help-dot").classList.add("hidden");
+        $("mini-toast").classList.remove("show");
+        syncFloatingCta();
+      }
+
+      function hideBanner() {
+        $("story-banner").classList.add("hidden");
+        $("btn-help-toggle").classList.remove("open");
+        syncFloatingCta();
+      }
+
+      function toggleBanner() {
+        if (isBannerOpen()) hideBanner();
+        else openBanner();
+      }
+
+      function showBanner(forceOpen = false) {
+        if (forceOpen) {
+          openBanner();
+        } else {
+          syncFloatingCta();
+          if (!isBannerOpen()) {
+            $("help-dot").classList.remove("hidden");
+          }
+        }
       }
 
       function updateHUD() {
@@ -2212,6 +2411,10 @@
         state.tutul.autoCallback = null;
         state.tutul.vy = 0;
         state.tutul.grounded = true;
+        state.tutul.airHops = 0;
+        state.tutul.gliding = false;
+        state.keys.hop = false;
+        if ($("dock-hop")) $("dock-hop").classList.remove("pressed");
         state.tutul.y = getGroundY();
         state.tutul.speech = null;
         state.chiku.speech = null;
@@ -2381,8 +2584,10 @@
       function bounceOnBalloonTree(tree) {
         audio.unlock();
         tree.bounce = 1.0;
-        state.tutul.vy = -560;
+        state.tutul.vy = -620;
         state.tutul.grounded = false;
+        state.tutul.airHops = 0;
+        state.tutul.gliding = false;
         state.tutul.squash = 1.26;
         audio.fxBoing();
         const rgb = RAINBOW[tree.hueIdx];
@@ -2542,30 +2747,35 @@
       }
 
       // ==================== 10. CHAPTER 3 ACTIONS (MEGH-PAHAR) ====================
+      function lightCloudStar(step) {
+        if (step.lit) return;
+        step.lit = true;
+        state.ch3.starsLit++;
+        state.ch3.mistAlpha = Math.max(0.05, 0.55 - state.ch3.starsLit * 0.17);
+        audio.fxCrystalDing();
+        spawnSparkles(step.x, getGroundY() - step.yOff - 85, [250, 204, 21], 22, true);
+        spawnNote(step.x, getGroundY() - step.yOff - 95, [250, 204, 21]);
+        setSpeech(state.tutul, "bubStarLit", -1, 2.0);
+        updateHUD();
+        showBanner();
+        if (state.ch3.starsLit >= 3) {
+          updateBanner("⭐", "spTutul", "ch3ToBridge", state.ch3.echo.built ? "UNLOCK_JAR" : "OPEN_CRYSTAL");
+        } else {
+          updateBanner("⭐", "spTutul", "ch3StarProgress", "NONE");
+        }
+      }
+
       function bounceOnCloudStep(step) {
         audio.unlock();
         step.bounce = 1.0;
-        state.tutul.vy = -565;
+        state.tutul.vy = -625;
         state.tutul.grounded = false;
+        state.tutul.airHops = 0;
+        state.tutul.gliding = false;
         state.tutul.squash = 1.25;
         audio.fxBoing();
         spawnSparkles(step.x, getGroundY() - step.yOff, [254, 240, 138], 16, true);
-        if (!step.lit) {
-          step.lit = true;
-          state.ch3.starsLit++;
-          state.ch3.mistAlpha = Math.max(0.05, 0.55 - state.ch3.starsLit * 0.17);
-          audio.fxCrystalDing();
-          spawnSparkles(step.x, getGroundY() - step.yOff - 85, [250, 204, 21], 22, true);
-          spawnNote(step.x, getGroundY() - step.yOff - 95, [250, 204, 21]);
-          setSpeech(state.tutul, "bubStarLit", -1, 2.0);
-          updateHUD();
-          showBanner();
-          if (state.ch3.starsLit >= 3) {
-            updateBanner("⭐", "spTutul", "ch3ToBridge", state.ch3.echo.built ? "UNLOCK_JAR" : "OPEN_CRYSTAL");
-          } else {
-            updateBanner("⭐", "spTutul", "ch3StarProgress", "NONE");
-          }
-        }
+        lightCloudStar(step);
       }
 
       function triggerCloudHopAction() {
@@ -2714,20 +2924,34 @@
       function triggerHop() {
         audio.unlock();
         if (state.chapter === 2 && state.ch2.turtle.riding) return;
-        if (state.tutul.grounded) {
+        const p = state.tutul;
+        if (p.grounded) {
           if (state.chapter === 2) {
-            const nearTree = state.ch2.trees.find((tr) => Math.abs(state.tutul.x - tr.x) <= 68);
+            const nearTree = state.ch2.trees.find((tr) => Math.abs(p.x - tr.x) <= 68);
             if (nearTree) { bounceOnBalloonTree(nearTree); return; }
           }
           if (state.chapter === 3) {
-            const nearStep = state.ch3.cloudSteps.find((st) => Math.abs(state.tutul.x - st.x) <= 72);
+            const nearStep = state.ch3.cloudSteps.find((st) => Math.abs(p.x - st.x) <= 72);
             if (nearStep) { bounceOnCloudStep(nearStep); return; }
           }
-          state.tutul.vy = -425;
-          state.tutul.grounded = false;
-          state.tutul.squash = 1.22;
+          p.vy = -520;
+          p.grounded = false;
+          p.airHops = 0;
+          p.gliding = false;
+          p.squash = 1.24;
           audio.fxPop();
-          spawnSparkles(state.tutul.x, state.tutul.y, [255, 255, 255], 7);
+          spawnSparkles(p.x, p.y, [255, 255, 255], 9, true);
+        } else {
+          // Unlimited Sky-Hop: soar freely across the entire sky!
+          p.vy = -445;
+          p.airHops = (p.airHops || 0) + 1;
+          p.gliding = true;
+          p.squash = 1.18;
+          state.chiku.twirl = Math.max(state.chiku.twirl, 0.55);
+          const puffRgb = RAINBOW[p.airHops % 6];
+          audio.fxPop();
+          spawnSparkles(p.x, p.y + 4, puffRgb, 10, true);
+          spawnRipple(p.x, p.y + 4, puffRgb);
         }
       }
 
@@ -2762,33 +2986,74 @@
       function drawTutul() {
         const p = state.tutul;
         const gy = getGroundY();
-        const walkSwing = p.grounded ? Math.sin(p.walkPhase) * 9 : 6;
-        const bob = p.grounded ? Math.abs(Math.sin(p.walkPhase)) * 3.5 : 0;
+        const isMoving = state.keys.left || state.keys.right || p.autoTargetX !== null;
+        const walkSwing = p.grounded ? Math.sin(p.walkPhase) * (isMoving ? 10 : 0) : 7;
+        const walkBob = p.grounded && isMoving ? Math.abs(Math.sin(p.walkPhase)) * 4.2 : 0;
+        const breathe = p.grounded && !isMoving ? Math.sin(state.time * 3.1) * 1.6 : 0;
         const waveLift = p.lanternWave > 0 ? Math.sin(p.lanternWave * 10) * 6 + 13 : 0;
+        const surprised = state.chapter === 1 && (state.ch1.phase === "STORM_IN" || state.ch1.phase === "STEALING");
+        const cheering = state.chiku.twirl > 0.1 || (state.chapter === 3 && state.ch3.finaleStage === "FIREWORKS");
 
         ctx.save();
-        ctx.translate(p.x, p.y - bob);
+        ctx.translate(p.x, p.y - walkBob);
 
         if (!(state.chapter === 2 && state.ch2.turtle.riding)) {
           const sh = Math.max(0.4, 1 - Math.max(0, gy - p.y) / 180);
-          ctx.fillStyle = col(15, 23, 42, 0.22);
+          ctx.fillStyle = col(15, 23, 42, 0.24);
           ctx.beginPath();
-          ctx.ellipse(0, gy - p.y + 7, 21 * sh, 5.5 * sh, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, gy - p.y + 7, 22 * sh, 5.8 * sh, 0, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.scale(p.facing * (2 - p.squash), p.squash);
 
-        // Crimson Scarf
-        const scarf = Math.sin(state.time * 7 + p.walkPhase * 0.6) * 5;
+        // Dual-tip flowing gold-trimmed Scarf with breeze + stride wave
+        const scarfAmp = isMoving ? 8 : 5;
+        const scarf1 = Math.sin(state.time * 7.2 + p.walkPhase * 0.65) * scarfAmp;
+        const scarf2 = Math.cos(state.time * 6.0 + p.walkPhase * 0.5) * (scarfAmp * 0.85);
+        ctx.fillStyle = col(190, 18, 60);
+        ctx.beginPath();
+        ctx.moveTo(-6, -34 + breathe * 0.4);
+        ctx.quadraticCurveTo(-24, -26 + scarf2, -40, -14 - scarf1 * 0.4);
+        ctx.quadraticCurveTo(-24, -12 + scarf2 * 0.5, -8, -22);
+        ctx.closePath(); ctx.fill();
         ctx.fillStyle = col(225, 29, 72);
         ctx.beginPath();
-        ctx.moveTo(-4, -36);
-        ctx.quadraticCurveTo(-22, -32 + scarf, -34, -20 - scarf * 0.5);
-        ctx.quadraticCurveTo(-20, -16 + scarf * 0.4, -7, -24);
+        ctx.moveTo(-4, -36 + breathe * 0.4);
+        ctx.quadraticCurveTo(-20, -33 + scarf1, -37, -23 - scarf2 * 0.45);
+        ctx.quadraticCurveTo(-20, -18 + scarf1 * 0.4, -7, -25);
         ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = col(253, 224, 71, 0.85);
+        ctx.lineWidth = 2; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-6, -31 + breathe * 0.4);
+        ctx.quadraticCurveTo(-20, -28 + scarf1 * 0.85, -33, -21 - scarf2 * 0.35);
+        ctx.stroke();
 
-        // Legs & Boots
+        // Rainbow breeze puffs under Tutul's boots while sky-soaring!
+        if (!p.grounded && (p.gliding || p.vy < 0)) {
+          const arcR = 14 + Math.sin(state.time * 16) * 3;
+          ctx.strokeStyle = col(254, 240, 138, 0.72, true);
+          ctx.lineWidth = 2.6; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(0, 7, arcR, 0.12 * Math.PI, 0.88 * Math.PI);
+          ctx.stroke();
+          ctx.strokeStyle = col(125, 211, 252, 0.65, true);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 12, arcR + 4, 0.18 * Math.PI, 0.82 * Math.PI);
+          ctx.stroke();
+        }
+
+        // Back arm swinging opposite to front leg
+        ctx.strokeStyle = col(245, 198, 158);
+        ctx.lineWidth = 4.6; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-7, -32 + breathe * 0.5);
+        ctx.lineTo(-14 - walkSwing * 0.55, -20 + (cheering ? -14 : 0));
+        ctx.stroke();
+
+        // Animated Legs & Boots
         ctx.strokeStyle = col(30, 58, 138);
         ctx.lineWidth = 6.2; ctx.lineCap = "round";
         ctx.beginPath();
@@ -2798,12 +3063,18 @@
 
         ctx.fillStyle = col(146, 64, 14);
         ctx.beginPath();
-        ctx.ellipse(-3 - walkSwing, 5, 6.2, 3.8, 0, 0, Math.PI * 2);
-        ctx.ellipse(7 + walkSwing, 5, 6.2, 3.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(-3 - walkSwing, 5, 6.4, 3.8, isMoving ? Math.sin(p.walkPhase) * -0.15 : 0, 0, Math.PI * 2);
+        ctx.ellipse(7 + walkSwing, 5, 6.4, 3.8, isMoving ? Math.sin(p.walkPhase) * 0.15 : 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Bright Yellow Tunic
-        ctx.fillStyle = col(250, 204, 21);
+        // Shaded Yellow Tunic with subtle breathing lift
+        ctx.save();
+        ctx.translate(0, -breathe * 0.5);
+        const tunicGrad = ctx.createLinearGradient(-13, -38, 13, -12);
+        tunicGrad.addColorStop(0, col(254, 240, 138));
+        tunicGrad.addColorStop(0.5, col(250, 204, 21));
+        tunicGrad.addColorStop(1, col(234, 179, 8));
+        ctx.fillStyle = tunicGrad;
         ctx.beginPath();
         ctx.moveTo(-12, -37);
         ctx.quadraticCurveTo(-15, -22, -14, -12);
@@ -2816,38 +3087,56 @@
         ctx.fillStyle = col(244, 63, 94);
         roundRectPath(-11, -39, 22, 7, 4); ctx.fill();
 
-        // Head & Hair
+        // Head & bouncy hair tuft
+        const hairBounce = (!p.grounded ? -2.2 : 0) + Math.sin(state.time * 4.5 + p.walkPhase) * 0.9;
         ctx.fillStyle = col(253, 213, 177);
         ctx.beginPath(); ctx.arc(0, -52, 15.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = col(251, 113, 133, 0.45);
-        ctx.beginPath(); ctx.ellipse(8, -48, 3.8, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col(251, 113, 133, 0.5);
+        ctx.beginPath(); ctx.ellipse(8.2, -47.8, 3.9, 2.5, 0, 0, Math.PI * 2); ctx.fill();
 
         ctx.fillStyle = col(30, 41, 59);
         ctx.beginPath();
         ctx.arc(0, -55, 15.8, Math.PI * 0.92, Math.PI * 2.08);
-        ctx.quadraticCurveTo(12, -66, 4, -64);
-        ctx.quadraticCurveTo(1, -73, -6, -66);
+        ctx.quadraticCurveTo(12, -66 + hairBounce, 4, -64 + hairBounce);
+        ctx.quadraticCurveTo(1, -74 + hairBounce, -6, -66 + hairBounce * 0.5);
         ctx.quadraticCurveTo(-15, -69, -16, -54);
         ctx.closePath(); ctx.fill();
 
-        if (p.blink < 0.12) {
+        // Expressive Blinking Eyes & Eyebrow
+        if (p.blink < 0.13) {
           ctx.strokeStyle = col(15, 23, 42); ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(3, -52); ctx.lineTo(9, -52); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(3, -52); ctx.lineTo(9.5, -52); ctx.stroke();
         } else {
           ctx.fillStyle = col(15, 23, 42);
-          ctx.beginPath(); ctx.arc(6.5, -52.5, 2.9, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(6.5, -52.5, surprised ? 3.3 : 2.9, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = "#ffffff";
-          ctx.beginPath(); ctx.arc(7.5, -53.5, 1.1, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(7.6, -53.6, 1.15, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.strokeStyle = col(154, 52, 18); ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(5, -47, 4.4, 0.12 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.strokeStyle = col(30, 41, 59); ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(3.5, surprised ? -58.5 : -56.8);
+        ctx.lineTo(9.2, surprised ? -59.5 : -56.2);
+        ctx.stroke();
 
-        // Arm + Firefly Lantern (ALWAYS WARM GOLD!)
+        // Dynamic Mood Mouth
+        if (surprised) {
+          ctx.fillStyle = col(154, 52, 18);
+          ctx.beginPath(); ctx.ellipse(5.5, -45.5, 2.8, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (cheering) {
+          ctx.fillStyle = col(225, 29, 72);
+          ctx.beginPath(); ctx.arc(5, -46.5, 4.8, 0, Math.PI); ctx.fill();
+        } else {
+          ctx.strokeStyle = col(154, 52, 18); ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(5, -47, 4.4, 0.12 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        }
+
+        // Front Arm + Swaying Firefly Lantern (ALWAYS WARM GOLD!)
         const hx = 16, hy = -27 - waveLift * 0.7;
         ctx.strokeStyle = col(253, 213, 177); ctx.lineWidth = 5;
         ctx.beginPath(); ctx.moveTo(6, -32); ctx.lineTo(hx, hy); ctx.stroke();
 
-        const lx = hx + 12, ly = hy - 12;
+        const lanternLag = Math.sin(state.time * 4.8 + p.walkPhase) * (isMoving ? 3.8 : 1.5);
+        const lx = hx + 12 + lanternLag, ly = hy - 12;
         ctx.strokeStyle = col(146, 64, 14); ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(hx - 2, hy + 8);
@@ -2855,23 +3144,30 @@
         ctx.quadraticCurveTo(hx + 10, hy - 26, lx, ly - 9);
         ctx.stroke();
 
-        const pulse = (p.lanternWave > 0 ? 58 : 38) + Math.sin(state.time * 5.2) * 4;
+        const pulse = (p.lanternWave > 0 ? 62 : 40) + Math.sin(state.time * 5.2) * 4.5;
         ctx.fillStyle = "rgba(250, 204, 21, 0.18)";
         ctx.beginPath(); ctx.arc(lx, ly, pulse, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "rgba(254, 240, 138, 0.36)";
         ctx.beginPath(); ctx.arc(lx, ly, pulse * 0.55, 0, Math.PI * 2); ctx.fill();
 
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(lanternLag * 0.045);
         ctx.fillStyle = "#fef08a"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2;
-        roundRectPath(lx - 6.5, ly - 8.5, 13, 17, 4); ctx.fill(); ctx.stroke();
+        roundRectPath(-6.5, -8.5, 13, 17, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(0, 0, 2.8 + Math.sin(state.time * 12) * 0.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#b45309";
-        ctx.beginPath(); ctx.moveTo(lx - 8, ly - 8); ctx.lineTo(lx + 8, ly - 8); ctx.lineTo(lx, ly - 13); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-8, -8); ctx.lineTo(8, -8); ctx.lineTo(0, -13); ctx.closePath(); ctx.fill();
+        ctx.restore();
 
-        for (let f = 0; f < 3; f++) {
-          const ang = state.time * (2.6 + f * 0.5) + f * 2.1;
-          const rad = 14 + (p.lanternWave > 0 ? 10 : 0) + (f % 2) * 5;
-          ctx.fillStyle = "#fef9c3";
-          ctx.beginPath(); ctx.arc(lx + Math.cos(ang) * rad, ly + Math.sin(ang * 1.3) * rad * 0.65, 2.2, 0, Math.PI * 2); ctx.fill();
+        for (let f = 0; f < 4; f++) {
+          const ang = state.time * (2.4 + f * 0.45) + f * 1.57;
+          const rad = 14 + (p.lanternWave > 0 ? 11 : 0) + (f % 2) * 6;
+          ctx.fillStyle = f % 2 === 0 ? "#fef9c3" : "#fde047";
+          ctx.beginPath(); ctx.arc(lx + Math.cos(ang) * rad, ly + Math.sin(ang * 1.35) * rad * 0.65, 2.2, 0, Math.PI * 2); ctx.fill();
         }
+        ctx.restore();
         ctx.restore();
       }
 
@@ -2882,73 +3178,147 @@
         if (c.twirl > 0) ctx.rotate((1 - c.twirl / 1.1) * Math.PI * 4);
         ctx.scale(c.facing, 1);
 
-        const flap = Math.sin(state.time * (c.twirl > 0 ? 28 : 14)) * 7;
+        const movingFast = state.keys.left || state.keys.right || state.tutul.gliding || !state.tutul.grounded || c.twirl > 0;
+        const flap = Math.sin(state.time * (c.twirl > 0 ? 30 : (movingFast ? 20 : 14))) * 8;
+        const tailWag = Math.sin(state.time * 6.5) * 0.14;
+        const earTwitch = Math.sin(state.time * 5.2) > 0.92 ? 0.24 : 0;
+        const chikuBlink = Math.sin(state.time * 1.9 + 1.1) > 0.97;
+
+        // Wagging Fluffy Striped Tail
+        ctx.save();
+        ctx.translate(-7, 2);
+        ctx.rotate(tailWag);
         ctx.fillStyle = col(217, 119, 6);
         ctx.beginPath();
-        ctx.moveTo(-7, 4);
-        ctx.bezierCurveTo(-28, -4, -32, -25, -17, -27);
-        ctx.bezierCurveTo(-8, -28, -8, -14, -14, -14);
-        ctx.quadraticCurveTo(-12, -8, -3, 0);
+        ctx.moveTo(0, 2);
+        ctx.bezierCurveTo(-21, -6, -26, -27, -10, -29);
+        ctx.bezierCurveTo(-1, -30, -1, -16, -7, -16);
+        ctx.quadraticCurveTo(-5, -10, 4, -2);
         ctx.closePath(); ctx.fill();
-
-        ctx.fillStyle = col(224, 242, 254, 0.78);
-        ctx.strokeStyle = col(125, 211, 252, 0.9); ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.ellipse(-2, -10 + flap * 0.5, 15, 6.5, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = col(234, 88, 12);
-        ctx.beginPath(); ctx.ellipse(0, 1, 12.5, 9, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = col(254, 243, 199);
-        ctx.beginPath(); ctx.ellipse(3, 4, 7.5, 4.8, 0.1, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = col(234, 88, 12);
-        ctx.beginPath(); ctx.arc(10, -6, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = col(254, 243, 199, 0.85);
+        ctx.lineWidth = 2.6; ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.ellipse(6, -14.5, 3.4, 4.8, -0.25, 0, Math.PI * 2);
-        ctx.ellipse(12, -14.5, 3.2, 4.6, 0.25, 0, Math.PI * 2);
+        ctx.moveTo(-6, -6);
+        ctx.quadraticCurveTo(-17, -13, -12, -23);
+        ctx.stroke();
+        ctx.restore();
+
+        // Dual Iridescent Shimmering Fairy Wings
+        ctx.fillStyle = col(216, 180, 254, 0.55);
+        ctx.beginPath();
+        ctx.ellipse(-6, -8 + flap * 0.42, 12, 5.2, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = col(224, 242, 254, 0.82);
+        ctx.strokeStyle = col(125, 211, 252, 0.95); ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(-2, -10 + flap * 0.52, 15.5, 6.8, -0.35, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        // Body & Cream Belly + tiny paws
+        ctx.fillStyle = col(234, 88, 12);
+        ctx.beginPath(); ctx.ellipse(0, 1, 12.8, 9.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col(254, 243, 199);
+        ctx.beginPath(); ctx.ellipse(3, 4.2, 7.6, 5, 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col(194, 65, 12);
+        ctx.beginPath();
+        ctx.ellipse(6.5, 7, 2.5, 1.8, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(-2.5, 8.2, 2.8, 1.8, -0.2, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = col(15, 23, 42);
-        ctx.beginPath(); ctx.arc(13.2, -6.8, 2.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath(); ctx.arc(14, -7.8, 0.9, 0, Math.PI * 2); ctx.fill();
+        // Head & Twitching Pointed Ears
+        ctx.fillStyle = col(234, 88, 12);
+        ctx.beginPath(); ctx.arc(10, -6, 8.6, 0, Math.PI * 2); ctx.fill();
+        ctx.save();
+        ctx.translate(6, -13);
+        ctx.rotate(-0.25 + earTwitch);
+        ctx.fillStyle = col(217, 119, 6);
+        ctx.beginPath(); ctx.ellipse(0, -1.5, 3.3, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = col(253, 186, 116);
+        ctx.beginPath(); ctx.ellipse(0, -1.2, 1.6, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = col(234, 88, 12);
+        ctx.beginPath(); ctx.ellipse(12.2, -14.5, 3.2, 4.7, 0.25, 0, Math.PI * 2); ctx.fill();
+
+        // Rosy cheek, blinking eye & nose
+        ctx.fillStyle = col(251, 113, 133, 0.45);
+        ctx.beginPath(); ctx.ellipse(12.5, -2.5, 2.2, 1.4, 0, 0, Math.PI * 2); ctx.fill();
+        if (chikuBlink) {
+          ctx.strokeStyle = col(15, 23, 42); ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(11, -6.8); ctx.lineTo(15.4, -6.8); ctx.stroke();
+        } else {
+          ctx.fillStyle = col(15, 23, 42);
+          ctx.beginPath(); ctx.arc(13.2, -6.8, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(14, -7.8, 0.95, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.fillStyle = col(244, 114, 182);
-        ctx.beginPath(); ctx.arc(18, -4.5, 1.7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(18, -4.5, 1.8, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
       function drawKaliaCharacter(x, y, friendlyAmt, jarFill, showJar = true) {
-        const bob = Math.sin(state.time * 3.0) * 7;
+        const bob = Math.sin(state.time * 3.0) * 7.5;
         ctx.save();
         ctx.translate(x, y + bob);
 
-        // Cloud Body Puffs (transforms from grey to pastel-rainbow!)
+        if (friendlyAmt > 0.25) {
+          ctx.save();
+          ctx.globalAlpha = friendlyAmt * 0.28;
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath(); ctx.arc(0, -6, 78 + Math.sin(state.time * 4) * 5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        if (friendlyAmt < 0.35 && Math.sin(state.time * 13) > 0.65) {
+          ctx.strokeStyle = `rgba(253, 224, 71, ${(1 - friendlyAmt) * 0.85})`;
+          ctx.lineWidth = 3; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(28, 22); ctx.lineTo(38, 36); ctx.lineTo(30, 40); ctx.lineTo(42, 58);
+          ctx.stroke();
+        }
+
         const pastel = [
           [251, 113, 133], [253, 186, 116], [254, 240, 138],
           [110, 231, 183], [125, 211, 252], [216, 180, 254]
         ];
         for (let i = 0; i < 6; i++) {
-          const a = i * 1.05 + state.time * 0.85;
-          const gr = i % 2 === 0 ? 51 : 71;
-          const gg = i % 2 === 0 ? 65 : 85;
-          const gb = i % 2 === 0 ? 85 : 105;
+          const a = i * 1.05 + state.time * 0.9;
+          const gr = i % 2 === 0 ? 45 : 64;
+          const gg = i % 2 === 0 ? 55 : 75;
+          const gb = i % 2 === 0 ? 74 : 96;
           const p = pastel[i];
           const r = Math.round(gr + (p[0] - gr) * friendlyAmt);
           const g = Math.round(gg + (p[1] - gg) * friendlyAmt);
           const b = Math.round(gb + (p[2] - gb) * friendlyAmt);
           ctx.fillStyle = `rgb(${r},${g},${b})`;
           ctx.beginPath();
-          ctx.arc(Math.cos(a) * 34, 10 + Math.sin(a) * 26, 28, 0, Math.PI * 2);
+          ctx.arc(Math.cos(a) * 35, 11 + Math.sin(a) * 26, 29, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Head
+        if (friendlyAmt > 0.45) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${friendlyAmt})`;
+          [[-24, 14], [18, 24], [-8, 30], [28, -2]].forEach(([sx, sy], si) => {
+            const sr = 2.5 + Math.sin(state.time * 5.5 + si) * 1.2;
+            ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.8, sr), 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        const armWave = Math.sin(state.time * (friendlyAmt > 0.5 ? 6.5 : 3.2)) * (friendlyAmt > 0.5 ? 12 : 5);
+        const ar = Math.round(51 + (196 - 51) * friendlyAmt);
+        const ag = Math.round(65 + (181 - 65) * friendlyAmt);
+        const ab = Math.round(85 + (253 - 85) * friendlyAmt);
+        ctx.fillStyle = `rgb(${ar},${ag},${ab})`;
+        ctx.beginPath();
+        ctx.ellipse(42, -8 - armWave * 0.4, 15, 11, -0.4 + armWave * 0.03, 0, Math.PI * 2);
+        ctx.fill();
+
         const hr = Math.round(30 + (167 - 30) * friendlyAmt);
         const hg = Math.round(41 + (139 - 41) * friendlyAmt);
         const hb = Math.round(59 + (250 - 59) * friendlyAmt);
         ctx.fillStyle = `rgb(${hr},${hg},${hb})`;
-        ctx.beginPath(); ctx.arc(0, -46, 32, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -46, 32.5, 0, Math.PI * 2); ctx.fill();
 
-        // Rainbow Crown when friendly!
         if (friendlyAmt > 0.25) {
           ctx.save();
           ctx.globalAlpha = friendlyAmt;
@@ -2965,7 +3335,6 @@
           ctx.lineTo(20, -72);
           ctx.closePath();
           ctx.fill(); ctx.stroke();
-          // Tiny gems
           [-12, 0, 12].forEach((gx, gi) => {
             const c = RAINBOW[gi * 2];
             ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -2974,43 +3343,57 @@
           ctx.restore();
         }
 
-        // Expressive Eyes & Eyebrows
-        ctx.fillStyle = friendlyAmt > 0.5 ? "#ffffff" : "#fbbf24";
-        ctx.beginPath(); ctx.arc(-11, -48, 7, 0, Math.PI * 2); ctx.arc(11, -48, 7, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath(); ctx.arc(-11, -48, 3.2, 0, Math.PI * 2); ctx.arc(11, -48, 3.2, 0, Math.PI * 2); ctx.fill();
+        const kBlink = Math.sin(state.time * 1.5 + 0.7) > 0.96;
+        if (kBlink) {
+          ctx.strokeStyle = friendlyAmt > 0.5 ? "#ffffff" : "#fbbf24";
+          ctx.lineWidth = 3.2; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-17, -48); ctx.lineTo(-5, -48);
+          ctx.moveTo(5, -48); ctx.lineTo(17, -48);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = friendlyAmt > 0.5 ? "#ffffff" : "#fbbf24";
+          ctx.beginPath(); ctx.arc(-11, -48, 7.2, 0, Math.PI * 2); ctx.arc(11, -48, 7.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(-11, -48, 3.2, 0, Math.PI * 2); ctx.arc(11, -48, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(-9.8, -49.2, 1.1, 0, Math.PI * 2); ctx.arc(12.2, -49.2, 1.1, 0, Math.PI * 2); ctx.fill();
+        }
 
         if (friendlyAmt < 0.5) {
-          // Grumpy / Lonely angled eyebrows
           ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3.5; ctx.lineCap = "round";
           ctx.beginPath();
           ctx.moveTo(-20, -59); ctx.lineTo(-5, -54);
           ctx.moveTo(20, -59); ctx.lineTo(5, -54);
           ctx.stroke();
+          ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(0, -33, 7, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
         } else {
-          // Big Warm Smile & Rosy Cheeks
-          ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
-          ctx.beginPath(); ctx.ellipse(-18, -40, 5, 3, 0, 0, Math.PI * 2); ctx.ellipse(18, -40, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.arc(0, -39, 10, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+          ctx.fillStyle = "rgba(251, 113, 133, 0.58)";
+          ctx.beginPath(); ctx.ellipse(-18, -40, 5.5, 3.2, 0, 0, Math.PI * 2); ctx.ellipse(18, -40, 5.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.arc(0, -39, 10.5, 0.14 * Math.PI, 0.86 * Math.PI); ctx.stroke();
         }
 
-        // Sparkling Crystal Jar
         if (showJar) {
-          const jx = -50, jy = 16;
-          ctx.fillStyle = "rgba(226, 232, 240, 0.28)";
+          const jx = -50, jy = 16 + Math.sin(state.time * 4.2) * 2;
+          ctx.fillStyle = "rgba(226, 232, 240, 0.30)";
           ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3;
           roundRectPath(jx - 21, jy - 27, 42, 56, 11);
           ctx.fill(); ctx.stroke();
 
           if (jarFill > 0.04) {
             const fh = 46 * Math.min(1, jarFill);
+            const slosh = Math.sin(state.time * 5.0) * 2.2;
             RAINBOW.forEach((rgb, i) => {
               const bh = fh / 6;
-              ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.9)`;
-              ctx.fillRect(jx - 17, jy + 25 - (i + 1) * bh, 34, bh + 1);
+              ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.92)`;
+              ctx.fillRect(jx - 17, jy + 25 - (i + 1) * bh + (i === 5 ? slosh : 0), 34, bh + 1);
             });
           }
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.65)"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(jx - 14, jy - 18); ctx.lineTo(jx - 14, jy + 12); ctx.stroke();
+
           ctx.fillStyle = "#f59e0b";
           roundRectPath(jx - 15, jy - 34, 30, 8, 4); ctx.fill();
         }
@@ -3364,17 +3747,49 @@
           ctx.restore();
         }
 
-        // Wise Old Owl
-        ctx.save(); ctx.translate(CH2_GATE_X, gy - 208);
+        // Wise Old Owl (Upgraded v5.1: flapping wings, musical aura, ear tufts, blinking eyes)
+        ctx.save();
+        const owlBob = Math.sin(state.time * 2.6) * 2.2;
+        ctx.translate(CH2_GATE_X, gy - 208 + owlBob);
+        if (owl.playingClue || owl.flapTimer > 0 || owl.unlocked) {
+          const auraR = 40 + Math.sin(state.time * 8) * 6;
+          ctx.fillStyle = owl.unlocked ? "rgba(74, 222, 128, 0.22)" : "rgba(250, 204, 21, 0.28)";
+          ctx.beginPath(); ctx.arc(0, 0, auraR, 0, Math.PI * 2); ctx.fill();
+        }
+        const wingFlap = owl.flapTimer > 0 ? Math.sin(state.time * 24) * 0.65 : Math.sin(state.time * 2.6) * 0.10;
+        ctx.fillStyle = "#78350f";
+        ctx.save(); ctx.translate(-20, -2); ctx.rotate(0.28 + wingFlap);
+        ctx.beginPath(); ctx.ellipse(-7, 9, 10, 20, 0.22, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.translate(20, -2); ctx.rotate(-0.28 - wingFlap);
+        ctx.beginPath(); ctx.ellipse(7, 9, 10, 20, -0.22, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.fillStyle = "#78350f";
+        ctx.beginPath();
+        ctx.moveTo(-17, -14); ctx.lineTo(-24, -31); ctx.lineTo(-8, -20);
+        ctx.moveTo(17, -14); ctx.lineTo(24, -31); ctx.lineTo(8, -20);
+        ctx.fill();
         ctx.fillStyle = "#92400e"; ctx.beginPath(); ctx.ellipse(0, 4, 24, 26, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#fef3c7"; ctx.beginPath(); ctx.ellipse(0, 10, 15, 16, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#d97706"; ctx.lineWidth = 1.6;
+        [[-5, 6], [5, 6], [0, 13]].forEach(([fx, fy]) => {
+          ctx.beginPath(); ctx.arc(fx, fy, 4, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        });
+        const owlBlink = Math.sin(state.time * 1.45) > 0.96;
         [-9, 9].forEach((ex) => {
-          ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(ex, -6, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(ex, -6, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = owl.activeLitRune >= 0 ? "#fef08a" : "#ffffff";
+          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(ex, -6, 8.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (owlBlink) {
+            ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(ex - 4.5, -6); ctx.lineTo(ex + 4.5, -6); ctx.stroke();
+          } else {
+            ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(ex, -6, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(ex + 1.1, -7.2, 1.1, 0, Math.PI * 2); ctx.fill();
+          }
         });
         ctx.fillStyle = "#f59e0b";
-        ctx.beginPath(); ctx.moveTo(-4, 0); ctx.lineTo(4, 0); ctx.lineTo(0, 7); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-4.5, 0); ctx.lineTo(4.5, 0); ctx.lineTo(0, 8); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-9, 27); ctx.lineTo(-9, 32); ctx.moveTo(9, 27); ctx.lineTo(9, 32); ctx.stroke();
         ctx.restore();
 
         // Zone 3: Lotus Pond, Giant Green Turtle & Shard #1
@@ -3392,17 +3807,65 @@
           ctx.beginPath(); ctx.arc(lx, gy + 11 + bob, 6, 0, Math.PI * 2); ctx.fill();
         });
 
-        // Giant Green Turtle
+        // Giant Green Turtle (Upgraded v5.1: hexagonal shell, paddling flippers, ripples, blinking smile)
         const tur = c2.turtle;
-        const ty = gy + 6 + Math.sin(state.time * 3.0) * 3;
+        const swimming = tur.phase === "APPROACHING" || tur.phase === "RIDING";
+        const ty = gy + 6 + Math.sin(state.time * (swimming ? 4.8 : 3.0)) * 3.2;
         ctx.save(); ctx.translate(tur.x, ty);
+
+        const rip = (state.time * (swimming ? 36 : 20)) % 28;
+        ctx.strokeStyle = `rgba(224, 242, 254, ${Math.max(0, 0.72 - rip / 34)})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.ellipse(0, 8, 48 + rip, 10 + rip * 0.24, 0, 0, Math.PI * 2); ctx.stroke();
+
         ctx.scale(tur.phase === "APPROACHING" ? -1 : 1, 1);
-        ctx.fillStyle = "#059669";
-        ctx.beginPath(); ctx.arc(0, 6, 44, Math.PI, 0); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = "#a7f3d0"; ctx.lineWidth = 3; ctx.stroke();
+
+        const tWag = Math.sin(state.time * 6) * 3;
+        ctx.fillStyle = "#16a34a";
+        ctx.beginPath(); ctx.moveTo(-43, 3); ctx.lineTo(-56, 2 + tWag); ctx.lineTo(-42, 8); ctx.closePath(); ctx.fill();
+
+        const paddle = Math.sin(state.time * (swimming ? 9.5 : 4.0)) * (swimming ? 9 : 4);
         ctx.fillStyle = "#22c55e";
-        ctx.beginPath(); ctx.arc(50, -4, 15, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(56, -8, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-26 + paddle * 0.6, 8, 13, 5.5, 0.28, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(26 - paddle * 0.6, 8, 14, 6.0, -0.25, 0, Math.PI * 2); ctx.fill();
+
+        const shGrad = ctx.createRadialGradient(-10, -18, 6, 0, 0, 46);
+        shGrad.addColorStop(0, "#34d399");
+        shGrad.addColorStop(0.6, "#059669");
+        shGrad.addColorStop(1, "#065f46");
+        ctx.fillStyle = shGrad;
+        ctx.beginPath(); ctx.arc(0, 6, 44, Math.PI, 0); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#fde047"; ctx.lineWidth = 3.2; ctx.stroke();
+
+        ctx.strokeStyle = "#a7f3d0"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-17, -14); ctx.lineTo(-6, -28); ctx.lineTo(10, -28);
+        ctx.lineTo(20, -14); ctx.lineTo(10, -2); ctx.lineTo(-8, -2);
+        ctx.closePath(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-17, -14); ctx.lineTo(-36, -6);
+        ctx.moveTo(20, -14); ctx.lineTo(36, -6);
+        ctx.moveTo(-6, -28); ctx.lineTo(-10, -37);
+        ctx.moveTo(10, -28); ctx.lineTo(14, -36);
+        ctx.stroke();
+
+        const headNod = Math.sin(state.time * 3.5) * 2.2;
+        const tBlink = Math.sin(state.time * 1.6 + 2.0) > 0.96;
+        ctx.save(); ctx.translate(50, -4 + headNod);
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath(); ctx.arc(0, 0, 15.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(251, 113, 133, 0.45)";
+        ctx.beginPath(); ctx.ellipse(2, 2, 3.8, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+        if (tBlink) {
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(3, -4); ctx.lineTo(9, -4); ctx.stroke();
+        } else {
+          ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(6, -4, 3.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(7, -5, 1.1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = "#064e3b"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(5, 3, 5.2, 0.1 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.restore();
         ctx.restore();
 
         // Cloud-Key Shard #1 OR Portal to Chapter 3
@@ -3739,12 +4202,35 @@
 
           if (moving && p.grounded) p.walkPhase += dt * 12;
 
+          const skyTop = 88;
           if (!p.grounded) {
-            p.vy += 1160 * dt;
+            if (state.keys.hop) {
+              // Hold Hop / Space / Up to float & soar across the entire sky!
+              p.gliding = true;
+              if (p.vy > -265) {
+                p.vy = Math.max(p.vy - 1180 * dt, -265);
+              } else {
+                p.vy = Math.min(p.vy + 680 * dt, -265);
+              }
+              p.trailTimer = (p.trailTimer || 0) + dt;
+              if (p.trailTimer > 0.09) {
+                p.trailTimer = 0;
+                spawnSparkles(p.x - p.facing * 6, p.y + 4, RAINBOW[Math.floor(state.time * 6) % 6], 2, true);
+              }
+            } else {
+              p.gliding = false;
+              p.vy = Math.min(p.vy + 760 * dt, 310);
+            }
             p.y += p.vy * dt;
-            if (p.y >= gy) { p.y = gy; p.vy = 0; p.grounded = true; p.squash = 0.84; }
+            if (p.y < skyTop) { p.y = skyTop; if (p.vy < 0) p.vy = 0; }
+            if (p.y >= gy) {
+              p.y = gy; p.vy = 0; p.grounded = true;
+              p.gliding = false; p.airHops = 0; p.squash = 0.84;
+            }
           } else {
             p.y = gy;
+            p.gliding = false;
+            p.airHops = 0;
           }
         }
 
@@ -3752,11 +4238,41 @@
         if (p.lanternWave > 0) p.lanternWave = Math.max(0, p.lanternWave - dt);
         p.blink -= dt; if (p.blink < 0) p.blink = 2.4 + Math.random() * 2.2;
 
+        // Chiku: roams freely across the sky when Tutul walks, swoops close when soaring!
         const ch = state.chiku;
-        ch.x += (p.x - p.facing * 45 - ch.x) * Math.min(1, dt * 5.5);
-        ch.y += (p.y - 68 + Math.sin(state.time * 3.8) * 8 - ch.y) * Math.min(1, dt * 5.5);
-        ch.facing = p.facing;
-        if (ch.twirl > 0) ch.twirl = Math.max(0, ch.twirl - dt);
+        ch.roamPhase = (ch.roamPhase || 0) + dt;
+        const camNow = getCamX();
+        let chTargetX, chTargetY, chLerp;
+        if (!p.grounded || p.gliding) {
+          chTargetX = p.x - p.facing * 40 + Math.sin(state.time * 4.5) * 14;
+          chTargetY = Math.max(70, Math.min(gy - 40, p.y - 72 + Math.sin(state.time * 6.0) * 12));
+          chLerp = Math.min(1, dt * 6.5);
+          ch.facing = p.facing;
+        } else {
+          const skySpan = Math.max(120, W * 0.36);
+          const skyMinY = 80;
+          const skyMaxY = Math.max(128, gy - 115);
+          const skyMidY = (skyMinY + skyMaxY) * 0.5;
+          const skyAmpY = Math.max(24, (skyMaxY - skyMinY) * 0.45);
+          chTargetX = camNow + W * 0.5 + Math.sin(ch.roamPhase * 0.58) * skySpan;
+          chTargetY = skyMidY + Math.sin(ch.roamPhase * 1.16) * skyAmpY;
+          chLerp = Math.min(1, dt * 3.0);
+          ch.facing = (chTargetX - ch.x) >= -2 ? 1 : -1;
+        }
+        ch.x += (chTargetX - ch.x) * chLerp;
+        ch.y += (chTargetY - ch.y) * chLerp;
+        ch.y = Math.max(68, Math.min(gy - 34, ch.y));
+        ch.trailTimer = (ch.trailTimer || 0) + dt;
+        if (ch.twirl > 0) {
+          ch.twirl = Math.max(0, ch.twirl - dt);
+          if (ch.trailTimer > 0.08) {
+            ch.trailTimer = 0;
+            spawnSparkles(ch.x, ch.y, [254, 240, 138], 1, true);
+          }
+        } else if (ch.trailTimer > 0.30) {
+          ch.trailTimer = 0;
+          spawnSparkles(ch.x - ch.facing * 12, ch.y + 4, [186, 230, 253], 1, true);
+        }
 
         // Chapter Updates
         if (state.chapter === 1) {
@@ -3846,6 +4362,7 @@
             }
           });
 
+          if (c2.owl.flapTimer > 0) c2.owl.flapTimer = Math.max(0, c2.owl.flapTimer - dt);
           if (c2.owl.unlocked && c2.owl.gateOpenAmt < 1) c2.owl.gateOpenAmt = Math.min(1, c2.owl.gateOpenAmt + dt * 1.15);
 
           const tur = c2.turtle;
@@ -3857,6 +4374,7 @@
               p.facing = 1; p.grounded = true; audio.fxSplash();
             }
           } else if (tur.phase === "RIDING") {
+            p.gliding = false; state.keys.hop = false;
             const destX = CH2_POND_END - 56;
             tur.x += 140 * dt;
             p.x = tur.x; p.y = gy - 26 + Math.sin(state.time * 3) * 3;
@@ -3875,6 +4393,9 @@
 
           c3.cloudSteps.forEach((st) => {
             if (st.bounce > 0) st.bounce = Math.max(0, st.bounce - dt * 2.2);
+            if (!st.lit && Math.hypot(p.x - st.x, (p.y - 44) - (gy - st.yOff - 76)) < 64) {
+              lightCloudStar(st);
+            }
           });
 
           if (c3.echo.built && c3.echo.bridgeAmt < 1) c3.echo.bridgeAmt = Math.min(1, c3.echo.bridgeAmt + dt * 1.3);
@@ -4045,16 +4566,31 @@
         }
       });
 
-      // Keyboard
+      // Keyboard (Tap or Hold Space / Up / W to soar across the sky!)
       window.addEventListener("keydown", (e) => {
         if (e.target.tagName === "INPUT") return;
         if (e.code === "ArrowLeft" || e.code === "KeyA") { state.keys.left = true; $("dock-left").classList.add("pressed"); }
         if (e.code === "ArrowRight" || e.code === "KeyD") { state.keys.right = true; $("dock-right").classList.add("pressed"); }
-        if ((e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") && !e.repeat) { e.preventDefault(); triggerHop(); }
+        if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+          e.preventDefault();
+          state.keys.hop = true;
+          $("dock-hop").classList.add("pressed");
+          if (!e.repeat) triggerHop();
+        }
       });
       window.addEventListener("keyup", (e) => {
         if (e.code === "ArrowLeft" || e.code === "KeyA") { state.keys.left = false; $("dock-left").classList.remove("pressed"); }
         if (e.code === "ArrowRight" || e.code === "KeyD") { state.keys.right = false; $("dock-right").classList.remove("pressed"); }
+        if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+          state.keys.hop = false;
+          $("dock-hop").classList.remove("pressed");
+        }
+      });
+      window.addEventListener("blur", () => {
+        state.keys.left = false; state.keys.right = false; state.keys.hop = false;
+        $("dock-left").classList.remove("pressed");
+        $("dock-right").classList.remove("pressed");
+        $("dock-hop").classList.remove("pressed");
       });
 
       function bindHold(id, key) {
@@ -4069,7 +4605,13 @@
 
       bindHold("dock-left", "left");
       bindHold("dock-right", "right");
-      $("dock-hop").addEventListener("pointerdown", (e) => { e.preventDefault(); triggerHop(); });
+      const hopBtn = $("dock-hop");
+      const hopDown = (e) => { e.preventDefault(); audio.unlock(); state.keys.hop = true; hopBtn.classList.add("pressed"); triggerHop(); };
+      const hopUp = () => { state.keys.hop = false; hopBtn.classList.remove("pressed"); };
+      hopBtn.addEventListener("pointerdown", hopDown);
+      hopBtn.addEventListener("pointerup", hopUp);
+      hopBtn.addEventListener("pointerleave", hopUp);
+      hopBtn.addEventListener("pointercancel", hopUp);
 
       // Top Bar
       $("tab-ch1").addEventListener("click", () => switchChapter(1));
@@ -4084,10 +4626,8 @@
         applyLanguage();
       });
 
-      // Banner
-      $("btn-banner-hide").addEventListener("click", () => { $("story-banner").classList.add("hidden"); $("btn-banner-show").classList.remove("hidden"); });
-      $("btn-banner-show").addEventListener("click", showBanner);
-      $("btn-banner-cta").addEventListener("click", () => {
+      // Banner & Clean HUD ? Toggle
+      function runBannerCta() {
         const m = state.banner.cta;
         if (m === "WATCH_KALIA") triggerKaliaEvent();
         else if (m === "GO_CH2") switchChapter(2);
@@ -4096,7 +4636,12 @@
         else if (m === "OPEN_CRYSTAL") playCrystalEchoHint();
         else if (m === "UNLOCK_JAR") triggerUnlockCrystalJar();
         else if (m === "VIEW_CERT") $("victory-overlay").classList.remove("hidden");
-      });
+      }
+      $("btn-help-toggle").addEventListener("click", () => { audio.unlock(); toggleBanner(); });
+      $("btn-banner-hide").addEventListener("click", hideBanner);
+      $("btn-banner-show").addEventListener("click", openBanner);
+      $("btn-banner-cta").addEventListener("click", runBannerCta);
+      $("floating-cta").addEventListener("click", () => { audio.unlock(); runBannerCta(); });
 
       // Context Dock Buttons
       $("dock-fountain").addEventListener("click", triggerCh1Fountain);
@@ -4197,6 +4742,8 @@
         state.chiku.y = state.tutul.y - 68;
         applyLanguage();
         updateHUD();
+        hideBanner();
+        showMiniToast(`👦🏽 ${t("ch1Intro")}`, 3400);
         lastTs = performance.now();
         requestAnimationFrame(gameLoop);
       };
