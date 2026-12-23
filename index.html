@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.3 (Complete Edition)</title>
+  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.3.1 (Complete Edition)</title>
   <style>
     /* =========================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
@@ -982,7 +982,7 @@
         <div class="banner-left">
           <div id="banner-avatar">👦🏽</div>
           <div class="banner-copy">
-            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.3</span></div>
+            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.3.1</span></div>
             <p id="banner-text">Welcome to Bornopuri! Pop 5 Laugh-Bubbles or tap Kalia Event to begin!</p>
           </div>
         </div>
@@ -2142,7 +2142,7 @@
             speech: null
           },
           turtle: {
-            x: 1810, phase: "IDLE", riding: false, splashGameOver: false, speech: null
+            x: CH2_POND_START + 135, phase: "IDLE", riding: false, splashGameOver: false, speech: null
           }
         },
 
@@ -4006,14 +4006,46 @@
 
         ctx.scale(tur.phase === "APPROACHING" ? -1 : 1, 1);
 
-        const tWag = Math.sin(state.time * 6) * 3;
+        // Animated Wagging Tail
+        const tailAngle = Math.sin(state.time * (swimming ? 12 : 6.5)) * 0.35;
+        ctx.save();
+        ctx.translate(-42, 4);
+        ctx.rotate(tailAngle);
         ctx.fillStyle = "#16a34a";
-        ctx.beginPath(); ctx.moveTo(-43, 3); ctx.lineTo(-56, 2 + tWag); ctx.lineTo(-42, 8); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(-20, 2); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+        ctx.restore();
 
-        const paddle = Math.sin(state.time * (swimming ? 9.5 : 4.0)) * (swimming ? 9 : 4);
+        // Clearly Animated Back Legs (Hind Flippers)
+        const legRot = Math.sin(state.time * (swimming ? 11 : 5.5) + 1.2) * (swimming ? 0.52 : 0.32);
+        ctx.save();
+        ctx.translate(-28, 7);
+        ctx.rotate(legRot);
+        ctx.fillStyle = "#15803d";
+        ctx.beginPath(); ctx.ellipse(-8, 4, 16, 7.2, 0.35, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#86efac"; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.restore();
+
+        // Clearly Animated Front Wings / Flippers (Flapping & Paddling!)
+        const wingRot = Math.sin(state.time * (swimming ? 12 : 6.0)) * (swimming ? 0.62 : 0.38);
+        ctx.save();
+        ctx.translate(22, 4);
+        ctx.rotate(-wingRot);
         ctx.fillStyle = "#22c55e";
-        ctx.beginPath(); ctx.ellipse(-26 + paddle * 0.6, 8, 13, 5.5, 0.28, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(26 - paddle * 0.6, 8, 14, 6.0, -0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(10, 6, 20, 8.2, -0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#bbf7d0"; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.restore();
+
+        // Tiny White Water Foam Splash behind flippers when paddling
+        if (Math.sin(state.time * 10) > 0.1) {
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(-40, 12, 8 + Math.sin(state.time * 14) * 3, Math.PI * 0.1, Math.PI * 0.9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(32, 13, 7 + Math.cos(state.time * 14) * 2.5, Math.PI * 0.1, Math.PI * 0.9);
+          ctx.stroke();
+        }
 
         const shGrad = ctx.createRadialGradient(-10, -18, 6, 0, 0, 46);
         shGrad.addColorStop(0, "#34d399");
@@ -4610,13 +4642,12 @@
             }
           } else if (state.chapter === 2) {
             const c2 = state.ch2;
-            const maxX = !c2.owl.unlocked ? CH2_GATE_X - 72 : (c2.turtle.phase === "ARRIVED" ? CH2_WORLD_W - 60 : CH2_POND_START - 12);
+            const maxX = !c2.owl.unlocked ? CH2_GATE_X - 72 : CH2_WORLD_W - 60;
             if (!c2.owl.unlocked && p.x >= CH2_GATE_X - 74 && state.keys.right && !c2.owl.speech) {
               audio.fxOwlHoot();
               setSpeech(c2.owl, "bubOwlHoot", -1, 2.4);
               showBanner(); updateBanner("🦉", "spOwl", "ch2OwlBlocked", "OPEN_OWL");
             }
-            if (c2.owl.unlocked && c2.turtle.phase === "IDLE" && p.x >= CH2_POND_START - 34) triggerCallTurtle();
             if (state.shard1 && p.x > CH2_ISLAND_X + 50) { switchChapter(3); return; }
             const minX = c2.turtle.phase === "ARRIVED" ? CH2_POND_END + 18 : 44;
             p.x = Math.max(minX, Math.min(maxX, p.x));
@@ -4817,15 +4848,17 @@
               p.autoTargetX = CH2_ISLAND_X - 10; p.autoCallback = () => collectShard1();
             }
           }
-          // Pond Splash Challenge: landing on elevated turtle keeps ride alive; missing into water triggers Game Over!
+          // Pond Splash Challenge (Milestone 5.3.1):
+          // Turtle waits floating away from shore; hop onto its shell to ride, or splash = Game Over!
           if (c2.owl.unlocked && !tur.riding && tur.phase !== "ARRIVED" && !tur.splashGameOver) {
-            const overPond = p.x > CH2_POND_START + 18 && p.x < CH2_POND_END - 18;
-            if (overPond && p.y >= gy - 2) {
-              const onTurtle = Math.abs(p.x - tur.x) < 58 && p.y <= gy + 6;
-              if (onTurtle) {
+            const overPond = p.x > CH2_POND_START + 14 && p.x < CH2_POND_END - 14;
+            if (overPond) {
+              const onTurtleShell = Math.abs(p.x - tur.x) < 62 && p.y >= gy - 54 && p.y <= gy - 4;
+              if (onTurtleShell && p.vy >= 0) {
                 tur.phase = "RIDING"; tur.riding = true;
-                p.facing = 1; p.grounded = true; audio.fxSplash();
-              } else {
+                p.facing = 1; p.grounded = true; p.vy = 0; audio.fxSplash();
+                spawnSparkles(tur.x, gy - 26, [134, 239, 172], 14, true);
+              } else if (p.y >= gy - 2) {
                 triggerPondSplashGameOver();
               }
             }
@@ -4977,7 +5010,7 @@
             triggerCallTurtle(); return;
           }
           if (!c2.turtle.riding) {
-            const maxX = !c2.owl.unlocked ? CH2_GATE_X - 74 : (c2.turtle.phase === "ARRIVED" ? CH2_WORLD_W - 60 : CH2_POND_START - 20);
+            const maxX = !c2.owl.unlocked ? CH2_GATE_X - 74 : CH2_WORLD_W - 60;
             const minX = c2.turtle.phase === "ARRIVED" ? CH2_POND_END + 20 : 48;
             state.tutul.autoTargetX = Math.max(minX, Math.min(maxX, wx));
             state.tutul.autoCallback = null;
