@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.3.1 (Complete Edition)</title>
+  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.3.2 (Complete Edition)</title>
   <style>
     /* =========================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
@@ -982,7 +982,7 @@
         <div class="banner-left">
           <div id="banner-avatar">👦🏽</div>
           <div class="banner-copy">
-            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.3.1</span></div>
+            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.3.2</span></div>
             <p id="banner-text">Welcome to Bornopuri! Pop 5 Laugh-Bubbles or tap Kalia Event to begin!</p>
           </div>
         </div>
@@ -2091,7 +2091,7 @@
         ripples: [],
 
         tutul: {
-          x: 220, y: 0, vy: 0, facing: 1, walkPhase: 0,
+          x: 220, y: 0, vy: 0, hopVx: 0, facing: 1, walkPhase: 0,
           grounded: true, airHops: 0, gliding: false, trailTimer: 0,
           squash: 1, lanternWave: 0, blink: 2.2,
           autoTargetX: null, autoCallback: null, speech: null
@@ -2370,6 +2370,7 @@
         state.tutul.x = CH2_POND_START - 24;
         state.tutul.y = getGroundY();
         state.tutul.vy = 0;
+        state.tutul.hopVx = 0;
         state.tutul.grounded = true;
         state.tutul.facing = 1;
       }
@@ -3097,6 +3098,15 @@
             if (nearStep) { bounceOnCloudStep(nearStep); return; }
           }
           p.vy = -520;
+          p.hopVx = 0;
+          // Forward arc boost when hopping from the pond edge toward the waiting turtle!
+          if (state.chapter === 2 && state.ch2.owl.unlocked && state.ch2.turtle.phase === "IDLE") {
+            const distToTurtle = state.ch2.turtle.x - p.x;
+            if (p.x > CH2_POND_START - 120 && p.x < CH2_POND_START + 45 && distToTurtle > 20 && distToTurtle < 290) {
+              p.facing = 1;
+              p.hopVx = Math.max(155, Math.min(255, distToTurtle * 1.15));
+            }
+          }
           p.grounded = false;
           p.airHops = 0;
           p.gliding = false;
@@ -4006,6 +4016,19 @@
 
         ctx.scale(tur.phase === "APPROACHING" ? -1 : 1, 1);
 
+        // BOTH WINGS: Back Wing (drawn behind shell, clearly visible flapping above!)
+        const turtleWingFlap = Math.sin(state.time * (swimming ? 11.5 : 6.2)) * (swimming ? 0.58 : 0.42);
+        ctx.save();
+        ctx.translate(-4, -22);
+        ctx.rotate(-0.42 - turtleWingFlap);
+        ctx.fillStyle = "rgba(186, 230, 253, 0.88)";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(-18, -22, 16, 30, -0.35, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+
         // Animated Wagging Tail
         const tailAngle = Math.sin(state.time * (swimming ? 12 : 6.5)) * 0.35;
         ctx.save();
@@ -4066,6 +4089,21 @@
         ctx.moveTo(-6, -28); ctx.lineTo(-10, -37);
         ctx.moveTo(10, -28); ctx.lineTo(14, -36);
         ctx.stroke();
+
+        // BOTH WINGS: Front Wing (drawn in front of shell, flapping gracefully!)
+        ctx.save();
+        ctx.translate(6, -18);
+        ctx.rotate(0.28 + turtleWingFlap);
+        ctx.fillStyle = "rgba(224, 242, 254, 0.92)";
+        ctx.strokeStyle = "#0ea5e9";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(-10, -24, 15, 29, 0.25, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(-11, -28, 6, 15, 0.25, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
 
         const headNod = Math.sin(state.time * 3.5) * 2.2;
         const tBlink = Math.sin(state.time * 1.6 + 2.0) > 0.96;
@@ -4668,6 +4706,9 @@
           const skyTop = 88;
           const floorY = getActiveFloorY(p.x);
           if (!p.grounded) {
+            if (p.hopVx && !state.keys.left) {
+              p.x += p.hopVx * dt;
+            }
             if (state.keys.hop) {
               // Hold Hop / Space / Up to float & soar across the entire sky!
               p.gliding = true;
@@ -4688,7 +4729,7 @@
             p.y += p.vy * dt;
             if (p.y < skyTop) { p.y = skyTop; if (p.vy < 0) p.vy = 0; }
             if (p.y >= floorY) {
-              p.y = floorY; p.vy = 0; p.grounded = true;
+              p.y = floorY; p.vy = 0; p.hopVx = 0; p.grounded = true;
               p.gliding = false; p.airHops = 0; p.squash = 0.84;
             }
           } else {
@@ -4853,12 +4894,13 @@
           if (c2.owl.unlocked && !tur.riding && tur.phase !== "ARRIVED" && !tur.splashGameOver) {
             const overPond = p.x > CH2_POND_START + 14 && p.x < CH2_POND_END - 14;
             if (overPond) {
-              const onTurtleShell = Math.abs(p.x - tur.x) < 62 && p.y >= gy - 54 && p.y <= gy - 4;
+              const onTurtleShell = Math.abs(p.x - tur.x) < 84 && p.y >= gy - 76 && p.y <= gy + 6;
               if (onTurtleShell && p.vy >= 0) {
                 tur.phase = "RIDING"; tur.riding = true;
-                p.facing = 1; p.grounded = true; p.vy = 0; audio.fxSplash();
+                p.facing = 1; p.grounded = true; p.vy = 0; p.hopVx = 0; audio.fxSplash();
                 spawnSparkles(tur.x, gy - 26, [134, 239, 172], 14, true);
               } else if (p.y >= gy - 2) {
+                p.hopVx = 0;
                 triggerPondSplashGameOver();
               }
             }
