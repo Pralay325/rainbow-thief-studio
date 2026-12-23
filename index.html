@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.2 (Complete Edition)</title>
+  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.3 (Complete Edition)</title>
   <style>
     /* =========================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
-     * Milestone 5.2: Elevated Crystal Echo-Bridge (Stairs, Railings, Flowing River & Reflections)
+     * Milestone 5.3: Voice Narration, Lively River Waves, Elevated Turtle Challenge & Pond Splash
      * Pure CSS — Zero External Libraries, High-Contrast Storybook UI
      * ========================================================================= */
     :root {
@@ -854,6 +854,63 @@
       font-weight: 600;
     }
 
+    /* Milestone 5.3: Voice Narration Button & Pond Splash Game Over Overlay */
+    .btn-voice {
+      background: #0ea5e9;
+      color: #ffffff;
+      border: 2px solid #e0f2fe;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-voice.speaking {
+      background: #f43f5e;
+      border-color: #fde047;
+      animation: ctaPulse 0.9s infinite;
+    }
+
+    #splash-gameover {
+      position: absolute;
+      inset: 0;
+      z-index: 29;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .splash-card {
+      width: min(92%, 380px);
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 4px solid #0284c7;
+      border-radius: 22px;
+      padding: 18px 20px;
+      text-align: center;
+      color: #0f172a;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .splash-card h3 {
+      margin: 6px 0 8px 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0369a1;
+    }
+    .splash-card p {
+      margin: 0 0 14px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.4;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 780px) {
@@ -908,7 +965,7 @@
           <span id="sound-icon">🔊</span>
           <span id="sound-label" data-i18n="soundOn">Sound ON</span>
         </button>
-        <button id="btn-help-toggle" class="hud-btn hud-btn-help" type="button" title="Story Guide — Milestone 5.2" aria-label="Story Guide">?<span id="help-dot" class="help-dot hidden"></span></button>
+        <button id="btn-help-toggle" class="hud-btn hud-btn-help" type="button" title="Story Guide — Milestone 5.3" aria-label="Story Guide">?<span id="help-dot" class="help-dot hidden"></span></button>
       </div>
     </header>
 
@@ -925,11 +982,12 @@
         <div class="banner-left">
           <div id="banner-avatar">👦🏽</div>
           <div class="banner-copy">
-            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.2</span></div>
+            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.3</span></div>
             <p id="banner-text">Welcome to Bornopuri! Pop 5 Laugh-Bubbles or tap Kalia Event to begin!</p>
           </div>
         </div>
         <div class="banner-actions">
+          <button id="btn-banner-speak" class="btn-voice" type="button" title="Read Aloud">🗣️</button>
           <button id="btn-banner-cta" class="btn-cta hidden" type="button"></button>
           <button id="btn-banner-hide" class="btn-icon-close" type="button" title="Hide">✕</button>
         </div>
@@ -975,6 +1033,16 @@
           <button class="rune-btn rune-gold crys-rune" data-crys="2" type="button"><span style="font-size:19px;">💛</span><span data-i18n="crysGold">Sun Gold</span></button>
         </div>
         <button id="btn-crys-repeat" class="btn-puzzle-repeat" type="button">💎 <span data-i18n="btnCrysRepeat">Play Echo Hint Melody</span></button>
+      </div>
+
+      <!-- Chapter 2: Pond Splash Game Over Overlay (Milestone 5.3) -->
+      <div id="splash-gameover" class="hidden">
+        <div class="splash-card">
+          <div style="font-size:40px;">💦</div>
+          <h3 data-i18n="splashTitle">Splash! Game Over</h3>
+          <p data-i18n="splashDesc">Tutul fell into the lotus pond! Try hopping onto the Giant Green Turtle's shell to cross safely.</p>
+          <button id="btn-splash-retry" class="dock-btn btn-turtle" type="button">🔄 <span data-i18n="btnTryAgain">Try Again</span></button>
+        </div>
       </div>
 
       <!-- Chapter 3: Rainbow Hero Certificate / Victory Overlay -->
@@ -1160,7 +1228,7 @@
   <script>
     /* ============================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
-     * The Rainbow Thief & Key to Cloud-Mountain — Milestone 5.2 (Complete Edition)
+     * The Rainbow Thief & Key to Cloud-Mountain — Milestone 5.3 (Complete Edition)
      * Clean Mobile HUD (? Guide) + Upgraded Animations + Full Sky-Hop & Chiku Sky-Roaming
      * Pure HTML5 Canvas 2D + Vanilla JS + Web Audio API — 60 FPS Optimized
      * ============================================================================ */
@@ -1246,6 +1314,9 @@
           certDesc: "Tutul, Chiku, and Giant Kalia unlocked the Crystal Jar together! Now Bornopuri, Batas-Bon, and Megh-Pahar shine brighter than ever with music, color, and kindness.",
           btnReplayAll: "Replay Adventure",
           btnJamStudio: "Jam in Studio",
+          splashTitle: "Splash! Game Over",
+          splashDesc: "Tutul fell into the lotus pond! Try hopping onto the Giant Green Turtle's shell to cross safely.",
+          btnTryAgain: "Try Again",
           // Signposts
           signToCh2: "Wind-Forest ➡️",
           signToCh3: "Cloud-Mountain ➡️",
@@ -1385,6 +1456,9 @@
           certDesc: "तुतुल, चीकू और कालिया ने मिलकर क्रिस्टल जार खोल दिया! अब वर्णपुरी, पवन-वन और मेघ-पहाड़ संगीत, रंग और दोस्ती से जगमगा रहे हैं।",
           btnReplayAll: "फिर से खेलें",
           btnJamStudio: "स्टूडियो में बजाएँ",
+          splashTitle: "छपाक! गेम ओवर",
+          splashDesc: "तुतुल कमल तालाब में गिर गया! सुरक्षित पार करने के लिए विशाल हरे कछुए की पीठ पर कूदकर चढ़ें।",
+          btnTryAgain: "फिर से कोशिश करें",
           // Signposts
           signToCh2: "पवन-वन ➡️",
           signToCh3: "मेघ-पहाड़ ➡️",
@@ -2068,7 +2142,7 @@
             speech: null
           },
           turtle: {
-            x: 1810, phase: "IDLE", riding: false, speech: null
+            x: 1810, phase: "IDLE", riding: false, splashGameOver: false, speech: null
           }
         },
 
@@ -2234,6 +2308,70 @@
         } else {
           fBtn.className = "hidden";
         }
+      }
+
+      // ==================== WEB SPEECH API VOICE NARRATION (Milestone 5.3) ====================
+      let isSpeaking = false;
+      function stopStorySpeech() {
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+        isSpeaking = false;
+        const btn = $("btn-banner-speak");
+        if (btn) btn.classList.remove("speaking");
+      }
+
+      function speakCurrentStory() {
+        if (!("speechSynthesis" in window)) {
+          showMiniToast(currentLang === "hi" ? "इस ब्राउज़र में वॉइस उपलब्ध नहीं है" : "Voice not supported in this browser");
+          return;
+        }
+        if (isSpeaking) {
+          stopStorySpeech();
+          return;
+        }
+        const text = t(state.banner.textKey);
+        if (!text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = currentLang === "hi" ? "hi-IN" : "en-US";
+          utter.rate = 0.96;
+          utter.pitch = 1.05;
+          isSpeaking = true;
+          const btn = $("btn-banner-speak");
+          if (btn) btn.classList.add("speaking");
+          utter.onend = () => stopStorySpeech();
+          utter.onerror = () => stopStorySpeech();
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          stopStorySpeech();
+        }
+      }
+
+      function triggerPondSplashGameOver() {
+        const c2 = state.ch2;
+        if (c2.turtle.splashGameOver) return;
+        c2.turtle.splashGameOver = true;
+        c2.turtle.riding = false;
+        audio.fxSplash();
+        spawnSparkles(state.tutul.x, getGroundY() + 12, [125, 211, 252], 22, true);
+        spawnRipple(state.tutul.x, getGroundY() + 16, [224, 242, 254]);
+        $("splash-gameover").classList.remove("hidden");
+      }
+
+      function retryPondJump() {
+        $("splash-gameover").classList.add("hidden");
+        const c2 = state.ch2;
+        c2.turtle.splashGameOver = false;
+        c2.turtle.riding = false;
+        c2.turtle.phase = "IDLE";
+        c2.turtle.x = CH2_POND_START + 135;
+        state.tutul.x = CH2_POND_START - 24;
+        state.tutul.y = getGroundY();
+        state.tutul.vy = 0;
+        state.tutul.grounded = true;
+        state.tutul.facing = 1;
       }
 
       function updateBanner(avatar, speakerKey, textKey, cta = "NONE") {
@@ -3831,10 +3969,34 @@
           ctx.beginPath(); ctx.arc(lx, gy + 11 + bob, 6, 0, Math.PI * 2); ctx.fill();
         });
 
-        // Giant Green Turtle (Upgraded v5.1: hexagonal shell, paddling flippers, ripples, blinking smile)
+        // Lively jumping pond fish & rising bubbles (Milestone 5.3)
+        for (let fi = 0; fi < 2; fi++) {
+          const cycle = (state.time * 0.85 + fi * 0.5) % 1;
+          const fx = CH2_POND_START + 120 + fi * 230 + Math.sin(cycle * Math.PI * 2) * 35;
+          const arcY = cycle < 0.45 ? Math.sin((cycle / 0.45) * Math.PI) * 38 : -10;
+          if (arcY > 0) {
+            ctx.save();
+            ctx.translate(fx, gy + 10 - arcY);
+            ctx.rotate(cycle < 0.22 ? -0.5 : 0.5);
+            ctx.fillStyle = fi === 0 ? "#fb7185" : "#facc15";
+            ctx.beginPath(); ctx.ellipse(0, 0, 10, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-15, -5); ctx.lineTo(-15, 5); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(5, -1, 1.4, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        }
+        for (let bi = 0; bi < 6; bi++) {
+          const bx = CH2_POND_START + 60 + bi * 76 + Math.sin(state.time * 2 + bi) * 10;
+          const by = gy + 36 - ((state.time * 24 + bi * 13) % 34);
+          ctx.strokeStyle = "rgba(224, 242, 254, 0.72)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(bx, by, 3.2 + (bi % 2) * 1.4, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // Giant Green Turtle (Elevated v5.3: sits higher above the pond for fun hop-on challenge!)
         const tur = c2.turtle;
         const swimming = tur.phase === "APPROACHING" || tur.phase === "RIDING";
-        const ty = gy + 6 + Math.sin(state.time * (swimming ? 4.8 : 3.0)) * 3.2;
+        const ty = gy - 14 + Math.sin(state.time * (swimming ? 5.2 : 3.2)) * 4.2;
         ctx.save(); ctx.translate(tur.x, ty);
 
         const rip = (state.time * (swimming ? 36 : 20)) % 28;
@@ -4099,18 +4261,46 @@
           ctx.fill();
         }
 
-        // Animated flowing white-crest waves across the river surface
-        for (let row = 0; row < 4; row++) {
-          const wy = riverTopY + 10 + row * 19;
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.42 - row * 0.08})`;
-          ctx.lineWidth = row === 0 ? 3 : 2;
+        // Lively Multi-Layered Rolling Waves, Foam Crests, Sparkles & Leaping Fish (Milestone 5.3)
+        for (let row = 0; row < 5; row++) {
+          const wy = riverTopY + 8 + row * 16;
+          const amp = 6.2 - row * 0.85;
+          const spd = 3.2 + row * 0.45;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.58 - row * 0.09})`;
+          ctx.lineWidth = row === 0 ? 3.6 : (row === 1 ? 2.8 : 2.0);
           ctx.beginPath();
-          for (let wx = CH3_CHASM_START - 20; wx <= CH3_CHASM_END + 20; wx += 18) {
-            const wyOff = Math.sin((wx * 0.032) + state.time * (2.6 + row * 0.35) + row * 1.4) * (4.2 - row * 0.5);
-            if (wx === CH3_CHASM_START - 20) ctx.moveTo(wx, wy + wyOff);
+          for (let wx = CH3_CHASM_START - 24; wx <= CH3_CHASM_END + 24; wx += 14) {
+            const wyOff = Math.sin((wx * 0.036) + state.time * spd + row * 1.3) * amp
+                        + Math.cos((wx * 0.019) - state.time * (spd * 0.6)) * (amp * 0.35);
+            if (wx === CH3_CHASM_START - 24) ctx.moveTo(wx, wy + wyOff);
             else ctx.lineTo(wx, wy + wyOff);
           }
           ctx.stroke();
+        }
+
+        // Dancing sunlit water glints across the waving river
+        for (let sg = 0; sg < 10; sg++) {
+          const gx = CH3_CHASM_START + 35 + ((sg * 73 + state.time * 48) % Math.max(80, bridgeSpan - 70));
+          const gyS = riverTopY + 14 + (sg % 4) * 18 + Math.sin(state.time * 4.5 + sg) * 3;
+          const alpha = 0.25 + Math.abs(Math.sin(state.time * 5.2 + sg * 1.7)) * 0.55;
+          ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
+          ctx.beginPath(); ctx.ellipse(gx, gyS, 8 + (sg % 3) * 3, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Playful tiny leaping fish arcing under the Crystal Echo-Bridge!
+        for (let rf = 0; rf < 2; rf++) {
+          const fCycle = (state.time * 0.62 + rf * 0.48) % 1;
+          const fx = CH3_CHASM_START + 210 + rf * 340 + Math.sin(fCycle * Math.PI * 2) * 28;
+          const fArc = fCycle < 0.38 ? Math.sin((fCycle / 0.38) * Math.PI) * 34 : -8;
+          if (fArc > 0) {
+            ctx.save();
+            ctx.translate(fx, riverTopY + 14 - fArc);
+            ctx.rotate(fCycle < 0.19 ? -0.55 : 0.55);
+            ctx.fillStyle = rf === 0 ? "#fde047" : "#fb7185";
+            ctx.beginPath(); ctx.ellipse(0, 0, 9, 4.8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(-14, -4.5); ctx.lineTo(-14, 4.5); ctx.closePath(); ctx.fill();
+            ctx.restore();
+          }
         }
         ctx.restore();
 
@@ -4627,6 +4817,19 @@
               p.autoTargetX = CH2_ISLAND_X - 10; p.autoCallback = () => collectShard1();
             }
           }
+          // Pond Splash Challenge: landing on elevated turtle keeps ride alive; missing into water triggers Game Over!
+          if (c2.owl.unlocked && !tur.riding && tur.phase !== "ARRIVED" && !tur.splashGameOver) {
+            const overPond = p.x > CH2_POND_START + 18 && p.x < CH2_POND_END - 18;
+            if (overPond && p.y >= gy - 2) {
+              const onTurtle = Math.abs(p.x - tur.x) < 58 && p.y <= gy + 6;
+              if (onTurtle) {
+                tur.phase = "RIDING"; tur.riding = true;
+                p.facing = 1; p.grounded = true; audio.fxSplash();
+              } else {
+                triggerPondSplashGameOver();
+              }
+            }
+          }
           if (!state.shard1 && Math.hypot(p.x - CH2_ISLAND_X, (p.y - 40) - (gy - 76)) < 68) collectShard1();
         } else {
           // CHAPTER 3 UPDATE
@@ -4881,7 +5084,9 @@
         else if (m === "VIEW_CERT") $("victory-overlay").classList.remove("hidden");
       }
       $("btn-help-toggle").addEventListener("click", () => { audio.unlock(); toggleBanner(); });
-      $("btn-banner-hide").addEventListener("click", hideBanner);
+      $("btn-banner-speak").addEventListener("click", () => { audio.unlock(); speakCurrentStory(); });
+      $("btn-splash-retry").addEventListener("click", () => { audio.unlock(); retryPondJump(); });
+      $("btn-banner-hide").addEventListener("click", () => { stopStorySpeech(); hideBanner(); });
       $("btn-banner-show").addEventListener("click", openBanner);
       $("btn-banner-cta").addEventListener("click", runBannerCta);
       $("floating-cta").addEventListener("click", () => { audio.unlock(); runBannerCta(); });
