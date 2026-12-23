@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.3.2 (Complete Edition)</title>
+  <title>The Rainbow Thief &amp; Key to Cloud-Mountain — Milestone 5.4 (Complete Edition)</title>
   <style>
     /* =========================================================================
      * Copyright © 2026 Pralay Chakraborty. All Rights Reserved.
-     * Milestone 5.3: Voice Narration, Lively River Waves, Elevated Turtle Challenge & Pond Splash
+     * Milestone 5.4: Downloadable PNG Certificate (Name & Date Only) + Sky Birds & Mobile Polish
      * Pure CSS — Zero External Libraries, High-Contrast Storybook UI
      * ========================================================================= */
     :root {
@@ -603,6 +603,43 @@
       color: #0f172a;
     }
 
+    /* Milestone 5.4: Player Name Input for PNG Certificate */
+    .cert-input-wrap {
+      margin: 0 auto 12px auto;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cert-input-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #92400e;
+    }
+    .cert-name-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2.5px solid #f59e0b;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .cert-name-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+    .btn-cert-download {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      color: #ffffff;
+      border-color: #e0f2fe;
+    }
+
     .cert-actions {
       display: flex;
       justify-content: center;
@@ -965,7 +1002,7 @@
           <span id="sound-icon">🔊</span>
           <span id="sound-label" data-i18n="soundOn">Sound ON</span>
         </button>
-        <button id="btn-help-toggle" class="hud-btn hud-btn-help" type="button" title="Story Guide — Milestone 5.3" aria-label="Story Guide">?<span id="help-dot" class="help-dot hidden"></span></button>
+        <button id="btn-help-toggle" class="hud-btn hud-btn-help" type="button" title="Story Guide — Milestone 5.4" aria-label="Story Guide">?<span id="help-dot" class="help-dot hidden"></span></button>
       </div>
     </header>
 
@@ -982,7 +1019,7 @@
         <div class="banner-left">
           <div id="banner-avatar">👦🏽</div>
           <div class="banner-copy">
-            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.3.2</span></div>
+            <div><span id="banner-speaker">Tutul</span><span class="banner-badge-ver">v5.4</span></div>
             <p id="banner-text">Welcome to Bornopuri! Pop 5 Laugh-Bubbles or tap Kalia Event to begin!</p>
           </div>
         </div>
@@ -1057,7 +1094,12 @@
             <span class="cert-badge">🏔️ <span data-i18n="ch3Short">Cloud-Mountain</span> ✅</span>
             <span class="cert-badge">🗝️ <span data-i18n="masterKeyLbl">Master Cloud-Key</span></span>
           </div>
+          <div class="cert-input-wrap">
+            <label for="cert-player-name" class="cert-input-label" data-i18n="certNameLabel">Enter Player's Name for Certificate:</label>
+            <input id="cert-player-name" class="cert-name-input" type="text" maxlength="36" placeholder="e.g. Aryan / Aarav" />
+          </div>
           <div class="cert-actions">
+            <button id="btn-cert-download" class="dock-btn btn-cert-download" type="button">📥 <span data-i18n="btnDownloadCert">Download Certificate (PNG)</span></button>
             <button id="btn-cert-replay" class="dock-btn btn-restore" type="button">🎉 <span data-i18n="btnReplayAll">Replay Adventure</span></button>
             <button id="btn-cert-studio" class="dock-btn btn-music-studio" type="button">🎹 <span data-i18n="btnJamStudio">Jam in Studio</span></button>
           </div>
@@ -1314,6 +1356,8 @@
           certDesc: "Tutul, Chiku, and Giant Kalia unlocked the Crystal Jar together! Now Bornopuri, Batas-Bon, and Megh-Pahar shine brighter than ever with music, color, and kindness.",
           btnReplayAll: "Replay Adventure",
           btnJamStudio: "Jam in Studio",
+          certNameLabel: "Enter Player's Name for Certificate:",
+          btnDownloadCert: "Download Certificate (PNG)",
           splashTitle: "Splash! Game Over",
           splashDesc: "Tutul fell into the lotus pond! Try hopping onto the Giant Green Turtle's shell to cross safely.",
           btnTryAgain: "Try Again",
@@ -1456,6 +1500,8 @@
           certDesc: "तुतुल, चीकू और कालिया ने मिलकर क्रिस्टल जार खोल दिया! अब वर्णपुरी, पवन-वन और मेघ-पहाड़ संगीत, रंग और दोस्ती से जगमगा रहे हैं।",
           btnReplayAll: "फिर से खेलें",
           btnJamStudio: "स्टूडियो में बजाएँ",
+          certNameLabel: "प्रमाण-पत्र के लिए खिलाड़ी का नाम लिखें:",
+          btnDownloadCert: "प्रमाण-पत्र डाउनलोड करें (PNG)",
           splashTitle: "छपाक! गेम ओवर",
           splashDesc: "तुतुल कमल तालाब में गिर गया! सुरक्षित पार करने के लिए विशाल हरे कछुए की पीठ पर कूदकर चढ़ें।",
           btnTryAgain: "फिर से कोशिश करें",
@@ -3693,6 +3739,21 @@
 
         c1.clouds.forEach((cl) => drawFluffyCloud(cl.x, cl.y, cl.scale, cl.alpha, storm * 0.58));
 
+        // Gentle soaring sky birds (Milestone 5.4 ambient polish)
+        for (let bi = 0; bi < 3; bi++) {
+          const bx = ((state.time * (26 + bi * 7) + bi * (W * 0.34)) % (W + 80)) - 40;
+          const by = H * (0.14 + bi * 0.065) + Math.sin(state.time * 2.2 + bi * 1.8) * 10;
+          const bw = Math.sin(state.time * 7.5 + bi * 2.1) * 5;
+          ctx.strokeStyle = col(51, 65, 85, 0.55);
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(bx - 10, by - bw);
+          ctx.quadraticCurveTo(bx - 4, by - 5, bx, by);
+          ctx.quadraticCurveTo(bx + 4, by - 5, bx + 10, by - bw);
+          ctx.stroke();
+        }
+
         c1.smokePuffs.forEach((p) => {
           ctx.fillStyle = col(255, 255, 255, p.life * 0.55);
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
@@ -5187,7 +5248,97 @@
       $("btn-crys-repeat").addEventListener("click", playCrystalEchoHint);
       document.querySelectorAll(".crys-rune").forEach((b) => b.addEventListener("click", () => pressCrystalRune(parseInt(b.dataset.crys, 10))));
 
+      // ==================== DOWNLOADABLE PNG CERTIFICATE (Milestone 5.4) ====================
+      function downloadCertificatePNG() {
+        const inputEl = $("cert-player-name");
+        const rawName = (inputEl && inputEl.value) ? inputEl.value.trim() : "";
+        const playerName = rawName || (currentLang === "hi" ? "इंद्रधनुष नायक" : "Rainbow Hero");
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString(currentLang === "hi" ? "hi-IN" : "en-GB", {
+          day: "2-digit", month: "long", year: "numeric"
+        });
+
+        const c = document.createElement("canvas");
+        c.width = 1200;
+        c.height = 800;
+        const g = c.getContext("2d");
+
+        // Warm cream parchment background
+        const bg = g.createLinearGradient(0, 0, 0, c.height);
+        bg.addColorStop(0, "#fffbeb");
+        bg.addColorStop(1, "#fef3c7");
+        g.fillStyle = bg;
+        g.fillRect(0, 0, c.width, c.height);
+
+        // Rainbow outer border
+        const borderColors = ["#f43f5e", "#f97316", "#facc15", "#22c55e", "#0ea5e9", "#8b5cf6"];
+        borderColors.forEach((clr, i) => {
+          g.strokeStyle = clr;
+          g.lineWidth = 5;
+          g.strokeRect(24 + i * 5, 24 + i * 5, c.width - 48 - i * 10, c.height - 48 - i * 10);
+        });
+
+        // Inner gold decorative frame
+        g.strokeStyle = "#f59e0b";
+        g.lineWidth = 3;
+        g.strokeRect(66, 66, c.width - 132, c.height - 132);
+
+        // Subtle rainbow arc at top
+        borderColors.forEach((clr, i) => {
+          g.strokeStyle = clr;
+          g.globalAlpha = 0.22;
+          g.lineWidth = 10;
+          g.beginPath();
+          g.arc(c.width * 0.5, 240, 150 - i * 11, Math.PI, 0);
+          g.stroke();
+        });
+        g.globalAlpha = 1;
+
+        // Title & Subtitle (Clean, strictly showcasing Player Name & Date)
+        g.textAlign = "center";
+        g.fillStyle = "#b45309";
+        g.font = '800 28px "Segoe UI", system-ui, sans-serif';
+        g.fillText("CERTIFICATE OF ACHIEVEMENT", c.width * 0.5, 195);
+
+        g.fillStyle = "#7c2d12";
+        g.font = '900 50px "Segoe UI", system-ui, sans-serif';
+        g.fillText("🌈 Rainbow Hero Award 🌈", c.width * 0.5, 270);
+
+        g.fillStyle = "#475569";
+        g.font = '600 26px "Segoe UI", system-ui, sans-serif';
+        g.fillText("Awarded to", c.width * 0.5, 360);
+
+        // Player Name (bold centerpiece)
+        g.fillStyle = "#0f172a";
+        g.font = '900 66px "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif';
+        g.fillText(playerName, c.width * 0.5, 455);
+
+        // Decorative underline under Player Name
+        g.strokeStyle = "#f59e0b";
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(c.width * 0.25, 480);
+        g.lineTo(c.width * 0.75, 480);
+        g.stroke();
+
+        // Date (clean, clearly readable)
+        g.fillStyle = "#334155";
+        g.font = '700 30px "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif';
+        g.fillText(`Date: ${dateStr}`, c.width * 0.5, 585);
+
+        // Trigger PNG download
+        const link = document.createElement("a");
+        const safeFile = playerName.replace(/[^a-zA-Z0-9ऀ-ॿ_-]+/g, "_");
+        link.download = `Rainbow_Hero_${safeFile}.png`;
+        link.href = c.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
       // Victory Certificate
+      $("btn-cert-download").addEventListener("click", () => { audio.unlock(); downloadCertificatePNG(); });
       $("btn-cert-replay").addEventListener("click", resetFullAdventure);
       $("btn-cert-studio").addEventListener("click", () => {
         $("victory-overlay").classList.add("hidden");
