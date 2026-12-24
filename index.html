@@ -5423,5 +5423,421 @@
       };
     })();
   </script>
+  
+(() => {
+  if (document.getElementById('bornopuriSun55')) return;
+
+  const style = document.createElement('style');
+  style.id = 'bornopuriSunStyle55';
+  style.textContent = `
+    #bornopuriSun55 {
+      position: fixed;
+      top: 18px;
+      right: 110px;
+      width: 112px;
+      height: 112px;
+      z-index: 999995;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease;
+    }
+    #bornopuriSun55:hover {
+      transform: scale(1.06);
+    }
+    #bornopuriSun55.sunBurst {
+      transform: scale(1.16);
+    }
+    .sunRays55 {
+      transform-origin: 60px 60px;
+      transition: transform 0.55s ease, opacity 0.35s ease;
+      animation: sunSpin55 24s linear infinite;
+    }
+    #bornopuriSun55.sunBurst .sunRays55 {
+      animation: sunSpinFast55 3.5s linear infinite;
+    }
+    .sunGlow55 {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(251, 191, 36, 0.35) 55%, rgba(251, 191, 36, 0) 75%);
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    #bornopuriSun55.sunBurst .sunGlow55 {
+      transform: scale(1.45);
+      opacity: 1;
+    }
+    @keyframes sunSpin55 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes sunSpinFast55 {
+      from { transform: rotate(0deg) scale(1.12); }
+      to { transform: rotate(360deg) scale(1.12); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const sun = document.createElement('div');
+  sun.id = 'bornopuriSun55';
+  sun.title = 'Click the Sun';
+  sun.innerHTML = `
+    <div class="sunGlow55"></div>
+    <svg viewBox="0 0 120 120" width="112" height="112" style="position:relative;overflow:visible;filter:drop-shadow(0 0 10px rgba(251,191,36,0.65));">
+      <g class="sunRays55" stroke="#fbbf24" stroke-width="5" stroke-linecap="round">
+        <line x1="60" y1="6" x2="60" y2="20"/>
+        <line x1="60" y1="100" x2="60" y2="114"/>
+        <line x1="6" y1="60" x2="20" y2="60"/>
+        <line x1="100" y1="60" x2="114" y2="60"/>
+        <line x1="22" y1="22" x2="32" y2="32"/>
+        <line x1="88" y1="88" x2="98" y2="98"/>
+        <line x1="98" y1="22" x2="88" y2="32"/>
+        <line x1="32" y1="88" x2="22" y2="98"/>
+      </g>
+      <circle cx="60" cy="60" r="32" fill="#facc15" stroke="#f59e0b" stroke-width="3"/>
+      <circle cx="49" cy="54" r="3.5" fill="#78350f"/>
+      <circle cx="71" cy="54" r="3.5" fill="#78350f"/>
+      <circle cx="41" cy="63" r="4.5" fill="#fb7185" opacity="0.45"/>
+      <circle cx="79" cy="63" r="4.5" fill="#fb7185" opacity="0.45"/>
+      <path d="M47 68 Q60 80 73 68" fill="none" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+  `;
+
+  sun.addEventListener('click', () => {
+    sun.classList.add('sunBurst');
+    setTimeout(() => sun.classList.remove('sunBurst'), 1400);
+  });
+
+  document.body.appendChild(sun);
+})();
+</script><script id="bornopuri-m55-complete">
+(() => {
+  if (window.__bornopuriM55CompleteLoaded) return;
+  window.__bornopuriM55CompleteLoaded = true;
+
+  document.querySelectorAll(
+    '#bornopuriSun55, #bornopuriSunStyle55, #bornopuriM55Style, #hutChars55, #dwarf55, #stormWaveWrap55, #birdsWrap55'
+  ).forEach(el => el.remove());
+
+  const w = window;
+  w.__stormMute55 = false;
+  w.__stormVol55 = 0.26;
+  w.__stormCtx55 = null;
+  w.__stormWindSrc55 = null;
+  w.__stormWindGain55 = null;
+
+  const style = document.createElement('style');
+  style.id = 'bornopuriM55Style';
+  style.textContent = `
+    @keyframes soloPass55{0%{transform:translate3d(-240px,0,0)}100%{transform:translate3d(calc(100vw + 260px),0,0)}}
+    @keyframes waveBob55{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes birdFly55{0%{transform:translate3d(-120px,0,0)}50%{transform:translate3d(calc(50vw), -26px, 0)}100%{transform:translate3d(calc(100vw + 140px), 8px, 0)}}
+    @keyframes wingFlap55{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.25)}}
+    @keyframes tallWave55{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-26deg)}50%{transform:rotate(-8deg)}75%{transform:rotate(-26deg)}}
+    @keyframes tallBlink55{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
+    @keyframes tallNod55{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(1px) rotate(2deg)}}
+    @keyframes tallSmile55{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.18)}}
+    @keyframes dwarfWave55{0%,100%{transform:rotate(0deg)}25%{transform:rotate(28deg)}50%{transform:rotate(9deg)}75%{transform:rotate(28deg)}}
+    @keyframes dwarfBlink55{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(0.1)}}
+    @keyframes dwarfNod55{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(1.5px) rotate(-2.5deg)}}
+    @keyframes dwarfSmile55{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.22)}}
+
+    #bornopuriSun55 {
+      position: fixed !important;
+      top: 48px !important;
+      left: 140px !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 122px !important;
+      height: 122px !important;
+      z-index: 999995 !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease;
+    }
+    #bornopuriSun55.sunBurst {
+      transform: scale(1.18) !important;
+    }
+    #bornopuriSun55 .rainbowRays55 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sunSpin55 14s linear infinite, rayBlink55 1.3s ease-in-out infinite;
+    }
+    #bornopuriSun55.sunBurst .rainbowRays55 {
+      animation: sunSpin55 3s linear infinite, rayBlink55 0.45s ease-in-out infinite;
+    }
+    #bornopuriSun55 .sunGlow55 {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254,240,138,0.88) 0%, rgba(251,191,36,0.32) 58%, rgba(251,191,36,0) 78%);
+      pointer-events: none;
+      animation: rayBlink55 2.1s ease-in-out infinite;
+    }
+    @keyframes sunSpin55 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes rayBlink55 {
+      0%, 100% { opacity: 0.55; filter: hue-rotate(0deg) drop-shadow(0 0 6px #fde047); }
+      25% { opacity: 1; filter: hue-rotate(90deg) drop-shadow(0 0 12px #fb7185); }
+      50% { opacity: 0.7; filter: hue-rotate(180deg) drop-shadow(0 0 12px #38bdf8); }
+      75% { opacity: 1; filter: hue-rotate(270deg) drop-shadow(0 0 12px #4ade80); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const isMuted = () =>
+    w.__stormMute55 ||
+    [...document.querySelectorAll('button,span,div')].some(
+      el => el.childElementCount === 0 && /sound\s*off|muted/i.test(el.textContent || '')
+    );
+
+  const ensureCtx = async () => {
+    if (!w.__stormCtx55) {
+      const AC = w.AudioContext || w.webkitAudioContext;
+      w.__stormCtx55 = AC ? new AC() : null;
+    }
+    const ac = w.__stormCtx55;
+    if (ac && ac.state === 'suspended') {
+      try { await ac.resume(); } catch {}
+    }
+    return ac;
+  };
+
+  const startWindLoop = async () => {
+    if (w.__stormWindSrc55) return;
+    const ac = await ensureCtx();
+    if (!ac) return;
+    const dur = 6, len = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const t = i / ac.sampleRate;
+      ch[i] = (Math.random() * 2 - 1) * (0.62 + 0.38 * Math.sin(t * 2.1));
+    }
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    const hp = ac.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 260;
+
+    const bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 680;
+    bp.Q.value = 0.85;
+
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, ac.currentTime);
+
+    src.connect(hp);
+    hp.connect(bp);
+    bp.connect(g);
+    g.connect(ac.destination);
+    src.start();
+    w.__stormWindSrc55 = src;
+    w.__stormWindGain55 = g;
+  };
+
+  const playCrackThunder = async () => {
+    if (isMuted()) return;
+    const ac = await ensureCtx();
+    if (!ac) return;
+    const now = ac.currentTime, dur = 1.45, len = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const t = i / ac.sampleRate;
+      const crack = t < 0.12 ? Math.sin(i * 1.15) * 1.8 * (Math.random() * 0.6 + 0.7) : 0;
+      const env = Math.exp(-t * 2.2) * (0.65 + 0.35 * Math.sin(t * 21));
+      ch[i] = (Math.random() * 2 - 1) * env + crack * Math.exp(-t * 28);
+    }
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(1400, now);
+    lp.frequency.exponentialRampToValueAtTime(140, now + dur);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.55, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(lp);
+    lp.connect(g);
+    g.connect(ac.destination);
+    src.start(now);
+  };
+
+  const initBornopuriOverlay = () => {
+    const c = document.querySelector('canvas');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+
+    // রামধনু-রঙা ব্লিঙ্কিং কিরণসহ সূর্যদেব
+    const sun = document.createElement('div');
+    sun.id = 'bornopuriSun55';
+    sun.title = 'Click the Sun';
+    sun.innerHTML = `
+      <div class="sunGlow55"></div>
+      <svg viewBox="0 0 130 130" width="122" height="122" style="position:relative;overflow:visible;">
+        <defs>
+          <linearGradient id="rainbowRayGrad55" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="20%" stop-color="#f97316"/>
+            <stop offset="40%" stop-color="#facc15"/>
+            <stop offset="60%" stop-color="#22c55e"/>
+            <stop offset="80%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+        <g class="rainbowRays55" stroke="url(#rainbowRayGrad55)" stroke-width="5.5" stroke-linecap="round">
+          <line x1="65" y1="4" x2="65" y2="21"/>
+          <line x1="65" y1="109" x2="65" y2="126"/>
+          <line x1="4" y1="65" x2="21" y2="65"/>
+          <line x1="109" y1="65" x2="126" y2="65"/>
+          <line x1="22" y1="22" x2="34" y2="34"/>
+          <line x1="96" y1="96" x2="108" y2="108"/>
+          <line x1="108" y1="22" x2="96" y2="34"/>
+          <line x1="34" y1="96" x2="22" y2="108"/>
+          <line x1="41" y1="10" x2="47" y2="24"/>
+          <line x1="89" y1="10" x2="83" y2="24"/>
+          <line x1="41" y1="120" x2="47" y2="106"/>
+          <line x1="89" y1="120" x2="83" y2="106"/>
+        </g>
+        <circle cx="65" cy="65" r="32" fill="#facc15" stroke="#f59e0b" stroke-width="3"/>
+        <circle cx="54" cy="59" r="3.5" fill="#78350f"/>
+        <circle cx="76" cy="59" r="3.5" fill="#78350f"/>
+        <circle cx="46" cy="68" r="4.5" fill="#fb7185" opacity="0.48"/>
+        <circle cx="84" cy="68" r="4.5" fill="#fb7185" opacity="0.48"/>
+        <path d="M52 73 Q65 85 78 73" fill="none" stroke="#92400e" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+    `;
+    sun.addEventListener('click', () => {
+      sun.classList.add('sunBurst');
+      setTimeout(() => sun.classList.remove('sunBurst'), 1400);
+    });
+    document.body.appendChild(sun);
+
+    // রঙিন পাখিদের ঝাঁক
+    const birdsWrap = document.createElement('div');
+    birdsWrap.id = 'birdsWrap55';
+    birdsWrap.style.cssText = 'position:fixed;left:0;top:14%;width:100vw;height:140px;pointer-events:none;z-index:999996;overflow:visible;';
+    document.body.appendChild(birdsWrap);
+
+    const birdColors = ['#ef4444', '#0ea5e9', '#eab308', '#22c55e', '#ec4899'];
+    const spawnBirds = () => {
+      birdsWrap.innerHTML = '';
+      birdColors.forEach((col, i) => {
+        const b = document.createElement('div');
+        const topPx = 12 + (i % 3) * 28;
+        const dur = 12 + i * 2.1;
+        b.style.cssText = `position:absolute;left:0;top:${topPx}px;animation:birdFly55 ${dur}s linear ${i * 1.4}s infinite;`;
+        b.innerHTML = `<svg width="36" height="22" viewBox="0 0 48 30" style="overflow:visible;"><g style="transform-origin:24px 16px;animation:wingFlap55 0.42s ease-in-out infinite;"><path d="M4 16 Q16 2 24 15 Q32 2 44 16 Q32 12 24 19 Q16 12 4 16 Z" fill="${col}"/></g><circle cx="24" cy="17" r="3.2" fill="#1e293b"/></svg>`;
+        birdsWrap.appendChild(b);
+      });
+    };
+    spawnBirds();
+
+    const fl = document.createElement('div');
+    fl.style.cssText = 'position:fixed;inset:0;background:rgba(235,248,255,0);pointer-events:none;z-index:999994;transition:background .1s ease-out;';
+    document.body.appendChild(fl);
+
+    const bolt = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    bolt.setAttribute('viewBox', '0 0 120 260');
+    bolt.style.cssText = 'position:fixed;width:94px;height:220px;pointer-events:none;opacity:0;z-index:999998;filter:drop-shadow(0 0 12px #7dd3fc) drop-shadow(0 0 26px #fff);transition:opacity .1s ease-out;';
+    bolt.innerHTML = '<polyline points="62,0 32,96 76,104 26,255 102,126 58,118 96,0" fill="#fffbeb" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/>';
+    document.body.appendChild(bolt);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'hutChars55';
+    wrap.style.cssText = `position:fixed;left:${r.left}px;top:${r.top + 36}px;width:${r.width}px;height:${r.height}px;pointer-events:none;z-index:999996;`;
+
+    // মেঝের অংশ ~১ ইঞ্চি নিচে নামানো
+    const tall = document.createElement('div');
+    tall.style.cssText = 'position:absolute;left:14.5%;bottom:calc(19.5%  + 48px);transform:translateX(-50%);pointer-events:auto;cursor:pointer;transition:transform .25s ease;';
+    tall.innerHTML = `<svg width="44" height="82" viewBox="0 0 60 110" style="overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28));"><ellipse cx="30" cy="106" rx="16" ry="3.5" fill="rgba(15,23,42,.22)"/><rect x="19" y="64" width="9" height="36" rx="4" fill="#1e3a8a"/><rect x="32" y="64" width="9" height="36" rx="4" fill="#1e3a8a"/><ellipse cx="22" cy="101" rx="7" ry="4" fill="#1e293b"/><ellipse cx="38" cy="101" rx="7" ry="4" fill="#1e293b"/><rect x="14" y="34" width="32" height="34" rx="9" fill="#2563eb"/><path d="M14 38 L7 62" stroke="#f6c29b" stroke-width="6.5" stroke-linecap="round"/><g style="transform-origin:46px 38px;animation:tallWave55 2.4s ease-in-out infinite;"><path d="M46 38 L56 20" stroke="#f6c29b" stroke-width="6.5" stroke-linecap="round"/></g><rect x="26" y="28" width="8" height="8" rx="3" fill="#f6c29b"/><g style="transform-origin:30px 26px;animation:tallNod55 3.6s ease-in-out infinite;"><circle cx="30" cy="18" r="12" fill="#f6c29b"/><path d="M18 16 Q30 2 42 16 Q42 10 30 9 Q18 10 18 16 Z" fill="#1e293b"/><g style="transform-origin:30px 17px;animation:tallBlink55 3.8s infinite;"><circle cx="25.5" cy="17" r="1.5" fill="#1e293b"/><circle cx="34.5" cy="17" r="1.5" fill="#1e293b"/></g><path d="M26 23 Q30 26.5 34 23" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round" style="transform-origin:30px 24px;animation:tallSmile55 3.2s ease-in-out infinite;"/></g></svg>`;
+    tall.onclick = () => { tall.style.transform = 'translateX(-50%) translateY(-10px)'; setTimeout(() => tall.style.transform = 'translateX(-50%)', 240); };
+    wrap.appendChild(tall);
+    document.body.appendChild(wrap);
+
+    // বেটে মানুষটাকে আগের অ্যাঙ্গেল রেখে ~২ ইঞ্চি ওপরে তোলা
+    const d = document.createElement('div');
+    d.id = 'dwarf55';
+    d.style.cssText = 'position:fixed;right:6%;bottom:calc(12% + 108px);z-index:999999;pointer-events:auto;cursor:pointer;transition:transform .25s ease;';
+    d.innerHTML = `<svg width="40" height="56" viewBox="0 0 60 110" style="overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28));"><ellipse cx="30" cy="106" rx="16" ry="3.5" fill="rgba(15,23,42,.22)"/><rect x="19" y="64" width="9" height="36" rx="4" fill="#7c2d12"/><rect x="32" y="64" width="9" height="36" rx="4" fill="#7c2d12"/><ellipse cx="22" cy="101" rx="7" ry="4" fill="#1e293b"/><ellipse cx="38" cy="101" rx="7" ry="4" fill="#1e293b"/><rect x="14" y="34" width="32" height="34" rx="9" fill="#ea580c"/><g style="transform-origin:14px 38px;animation:dwarfWave55 2.1s ease-in-out infinite;"><path d="M14 38 L4 19" stroke="#f6c29b" stroke-width="6.5" stroke-linecap="round"/></g><path d="M46 38 L53 62" stroke="#f6c29b" stroke-width="6.5" stroke-linecap="round"/><rect x="26" y="28" width="8" height="8" rx="3" fill="#f6c29b"/><g style="transform-origin:30px 26px;animation:dwarfNod55 3.1s ease-in-out infinite;"><circle cx="30" cy="18" r="12" fill="#f6c29b"/><path d="M18 16 Q30 2 42 16 Q42 10 30 9 Q18 10 18 16 Z" fill="#3f2718"/><g style="transform-origin:30px 17px;animation:dwarfBlink55 3.4s infinite;"><circle cx="25.5" cy="17" r="1.5" fill="#1e293b"/><circle cx="34.5" cy="17" r="1.5" fill="#1e293b"/></g><path d="M26 23 Q30 26.5 34 23" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round" style="transform-origin:30px 24px;animation:dwarfSmile55 2.8s ease-in-out infinite;"/></g></svg>`;
+    d.onclick = () => { d.style.transform = 'translateY(-10px)'; setTimeout(() => d.style.transform = '', 240); };
+    document.body.appendChild(d);
+
+    const stormWrap = document.createElement('div');
+    stormWrap.id = 'stormWaveWrap55';
+    stormWrap.style.cssText = `position:fixed;left:0;top:${Math.max(0, r.top)}px;width:100vw;height:${Math.max(210, r.height * 0.48)}px;pointer-events:none;overflow:visible;z-index:999997;`;
+    document.body.appendChild(stormWrap);
+
+    const syncWind = async () => {
+      const hasClouds = stormWrap.querySelectorAll('[data-storm-cloud="1"]').length > 0;
+      if (!hasClouds || isMuted()) {
+        if (w.__stormWindGain55 && w.__stormCtx55) {
+          w.__stormWindGain55.gain.setTargetAtTime(0.0001, w.__stormCtx55.currentTime, 0.22);
+        }
+        return;
+      }
+      await startWindLoop();
+      if (w.__stormWindGain55 && w.__stormCtx55) {
+        w.__stormWindGain55.gain.setTargetAtTime(w.__stormVol55 * 0.52, w.__stormCtx55.currentTime, 0.35);
+      }
+    };
+
+    const fireBolt = (el) => {
+      const b = el.getBoundingClientRect();
+      fl.style.background = 'rgba(224,242,254,0.44)';
+      setTimeout(() => fl.style.background = 'rgba(224,242,254,0)', 95);
+      setTimeout(() => fl.style.background = 'rgba(255,255,255,0.28)', 175);
+      setTimeout(() => fl.style.background = 'rgba(224,242,254,0)', 300);
+      bolt.style.left = (b.left + b.width / 2 - 47) + 'px';
+      bolt.style.top = (b.bottom + 10) + 'px';
+      bolt.style.opacity = '1';
+      setTimeout(() => bolt.style.opacity = '0', 290);
+      playCrackThunder();
+    };
+
+    const runCycle = () => {
+      const specs = [[14, 174, 80, 18.0], [28, 196, 88, 20.5], [20, 166, 74, 19.2]];
+      specs.forEach(([topPct, ww, hh, dur], idx) => {
+        setTimeout(() => {
+          const cl = document.createElement('div');
+          cl.dataset.stormCloud = '1';
+          cl.style.cssText = `position:absolute;left:0;top:${topPct}%;width:${ww}px;height:${hh}px;pointer-events:auto;cursor:pointer;will-change:transform;filter:drop-shadow(0 5px 9px rgba(100,116,139,.18));animation:soloPass55 ${dur}s linear 1 forwards;`;
+          cl.innerHTML = `<div style="width:100%;height:100%;animation:waveBob55 ${3.2 + idx * 0.5}s ease-in-out infinite;"><svg viewBox="0 0 240 108" width="${ww}" height="${hh}"><defs><linearGradient id="cgS${idx}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></linearGradient></defs><g fill="url(#cgS${idx})"><circle cx="56" cy="72" r="24"/><circle cx="88" cy="56" r="30"/><circle cx="126" cy="48" r="34"/><circle cx="164" cy="58" r="28"/><circle cx="192" cy="74" r="21"/><rect x="52" y="64" width="144" height="32" rx="16"/></g><g fill="#ffffff" opacity=".48"><circle cx="86" cy="48" r="18"/><circle cx="126" cy="40" r="22"/><circle cx="164" cy="50" r="16"/></g></svg></div>`;
+          cl.onclick = () => fireBolt(cl);
+          stormWrap.appendChild(cl);
+          syncWind();
+          setTimeout(() => { cl.remove(); syncWind(); }, (dur + 0.4) * 1000);
+        }, idx * 2600);
+      });
+      const maxEnd = Math.max(...specs.map(([,,, d], i) => i * 2600 + d * 1000));
+      w.__stormNextTimer55 = setTimeout(runCycle, maxEnd + 4500);
+    };
+
+    setInterval(syncWind, 600);
+    runCycle();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBornopuriOverlay);
+  } else {
+    initBornopuriOverlay();
+  }
+})();
+</script>
+
 </body>
 </html>
+
+
+
+
